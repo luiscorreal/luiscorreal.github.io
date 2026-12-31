@@ -41,7 +41,20 @@
     :root {
       --tinta: #0b0b0c;
       --gris: #5f6063;
-      --linea: #e8e8ea
+      --linea: #e8e8ea;
+      --blanco: #fff;
+      --franja: #edf1f5;
+      --azul-dato: #33475c;
+      --linea-franja: color-mix(in oklab, var(--azul-dato) 12%, var(--franja));
+      --etiqueta: var(--linea-franja);
+      --etiqueta-activa: color-mix(in oklab, var(--azul-dato) 22%, var(--franja));
+      --nubes: linear-gradient(#fff0 82%, var(--blanco)), url(recursos/nubes.webp) center/cover var(--blanco);
+      --ancho-pagina: 1100px;
+      --ancho-programas: 1028px;
+      --margen-lateral: 1.25rem;
+      --aire-franja: clamp(3rem, 6vw, 5rem);
+      --aire-semilla: clamp(2.5rem, 6vw, 5rem);
+      --aire-programas: clamp(3rem, 6vw, 4.75rem)
     }
 
     * {
@@ -225,7 +238,7 @@
       margin-top: -5.5rem;
       padding-top: clamp(9rem, 16vw, 12rem);
       padding-bottom: 3.5rem;
-      background: linear-gradient(#fff0 82%, #fff), url(recursos/nubes.webp) center/cover
+      background: var(--nubes)
     }
 
     .trayectoria {
@@ -381,19 +394,33 @@
       }
     }
 
-    /* Programas */
+    /* Franjas a todo el ancho: nubes y un solo color, alternados. El contenido conserva su ancho */
+    .franja {
+      padding-block: var(--aire-semilla);
+      background: var(--franja)
+    }
+
+    .nubes {
+      padding-inline: max(var(--margen-lateral), (100% - var(--ancho-pagina)) / 2);
+      background: var(--nubes)
+    }
+
+    /* Programas: los tres en un solo bloque */
+    #programas {
+      padding-block: var(--aire-franja)
+    }
+
     .programas {
       display: grid;
-      gap: 1.25rem;
-      margin-top: 3rem
+      gap: var(--aire-programas);
+      padding-inline: max(var(--margen-lateral), (100% - var(--ancho-programas)) / 2)
     }
 
     .programa {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: clamp(1.5rem, 4vw, 3rem);
-      padding: clamp(1.25rem, 3vw, 2.25rem)
+      gap: clamp(1.5rem, 4vw, 3rem)
     }
 
     .programa>div {
@@ -419,6 +446,39 @@
     .programa p {
       margin-top: .5rem;
       color: var(--gris)
+    }
+
+    .programa .version {
+      margin-block: .15rem .5rem;
+      color: var(--azul-dato);
+      font-size: .9rem;
+
+      a {
+        font-weight: 700
+      }
+    }
+
+    .etiquetas:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: 1rem;
+      list-style: none;
+
+      a {
+        display: block;
+        padding: .2rem .7rem;
+        border-radius: 99px;
+        background: var(--etiqueta);
+        color: var(--azul-dato);
+        font-size: .85rem;
+        text-decoration: none
+      }
+
+      a:hover {
+        background: var(--etiqueta-activa);
+        text-decoration: underline
+      }
     }
 
     .acciones {
@@ -525,7 +585,7 @@
     }
 
     details {
-      border: 1px solid var(--linea);
+      border: 1px solid transparent;
       border-radius: 12px;
       background: #fff;
       box-shadow: 0 6px 14px -10px #0003
@@ -566,8 +626,7 @@
     }
 
     footer {
-      border-top: 1px solid var(--linea);
-      background: linear-gradient(#f7f7f8, #fff)
+      background: var(--franja)
     }
 
     .columnas {
@@ -610,7 +669,7 @@
       justify-content: space-between;
       gap: .5rem 2rem;
       padding-block: 1.25rem 2rem;
-      border-top: 1px solid var(--linea);
+      border-top: 1px solid var(--linea-franja);
       color: var(--gris);
       font-size: .9rem
     }
@@ -702,7 +761,8 @@
       </div>
     </section>
 
-    <div class="ancho negro" id="semilla">
+    <div class="franja" id="semilla">
+    <div class="ancho negro">
       <h2>Plantar ideas para apoyar un mundo mejor</h2>
       <a class="placa" href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla, ir a semilla.in"
           width="141" height="51"></a>
@@ -711,8 +771,9 @@
       </div>
       <div class="centro"><a class="pildora clara" href="https://semilla.in">Visitar semilla.in <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
     </div>
+    </div>
 
-    <section class="ancho" id="herramientas">
+    <section class="nubes" id="herramientas">
       <h2>Mis herramientas son para ti si…</h2>
       <ul class="motivos">
         <li><i class="bi bi-folder2-open" aria-hidden="true"></i>¿Abres las mismas carpetas y programas todos los días?</li>
@@ -721,16 +782,23 @@
       </ul>
     </section>
 
-    <section class="ancho" id="programas" style="padding-top:0">
+    <section class="franja" id="programas">
       <div class="programas">
-        <article class="programa">
+        <article class="programa" data-repo="ToolboxRightNow">
           <img src="recursos/toolbox_claro.webp"
             alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400"
             height="788">
           <div>
             <h3>ToolboxRightNow</h3>
+            <p class="version"><a href="https://github.com/semilla-in/ToolboxRightNow/releases/latest">Versión 1.2</a> · <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
             <p>Tus carpetas, programas y sitios web, siempre al borde de la pantalla. La barra permanece oculta y se
               despliega al acercar el cursor.</p>
+            <ul class="etiquetas" aria-label="Etiquetas">
+              <li><a href="https://github.com/topics/desktop">desktop</a></li>
+              <li><a href="https://github.com/topics/launcher">launcher</a></li>
+              <li><a href="https://github.com/topics/productivity">productivity</a></li>
+              <li><a href="https://github.com/topics/windows">windows</a></li>
+            </ul>
             <div class="acciones">
               <a class="boton" style="--marca:#0078d4"
                 href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe"><span><img
@@ -742,13 +810,23 @@
             </div>
           </div>
         </article>
-        <article class="programa">
-          <img src="recursos/flat_claro.webp"
-            alt="phpMyAdmin rediseñado, con el nombre del servidor en una franja de color" width="1400" height="788">
+        <article class="programa" data-repo="FlatPhpMyAdmin">
+          <img src="recursos/flat_oscuro.webp"
+            alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788">
           <div>
             <h3>FlatPhpMyAdmin</h3>
+            <p class="version"><a href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest">Versión 1.0.0</a> · <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
             <p>Un phpMyAdmin plano y moderno. Le pone un nombre y un color a cada servidor para que no confundas
               producción con pruebas.</p>
+            <ul class="etiquetas" aria-label="Etiquetas">
+              <li><a href="https://github.com/topics/addon">addon</a></li>
+              <li><a href="https://github.com/topics/browser-extension">browser-extension</a></li>
+              <li><a href="https://github.com/topics/chrome-addon">chrome-addon</a></li>
+              <li><a href="https://github.com/topics/edge-addon">edge-addon</a></li>
+              <li><a href="https://github.com/topics/firefox-addon">firefox-addon</a></li>
+              <li><a href="https://github.com/topics/php">php</a></li>
+              <li><a href="https://github.com/topics/phpmyadmin">phpmyadmin</a></li>
+            </ul>
             <div class="acciones">
               <a class="boton" style="--marca:#1a6fc4"
                 href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip"><span><img
@@ -766,14 +844,21 @@
             </div>
           </div>
         </article>
-        <article class="programa">
+        <article class="programa" data-repo="QuickLeader">
           <img src="recursos/quickleader_claro.webp"
             alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha"
             width="1400" height="788">
           <div>
             <h3>QuickLeader</h3>
+            <p class="version"><a href="https://github.com/semilla-in/QuickLeader/releases/latest">Versión 0.7.0</a> · <time datetime="2026-12-31">31 de diciembre de 2026</time></p>
             <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota
               y copia el resultado.</p>
+            <ul class="etiquetas" aria-label="Etiquetas">
+              <li><a href="https://github.com/topics/annotation">annotation</a></li>
+              <li><a href="https://github.com/topics/screenshot">screenshot</a></li>
+              <li><a href="https://github.com/topics/speech-to-text">speech-to-text</a></li>
+              <li><a href="https://github.com/topics/windows">windows</a></li>
+            </ul>
             <div class="acciones">
               <a class="boton" style="--marca:#0d8a7c"
                 href="https://github.com/semilla-in/QuickLeader/releases/latest/download/QuickLeader.zip"><span><img
@@ -790,7 +875,7 @@
 
 
 
-    <section class="ancho" id="preguntas">
+    <section class="nubes" id="preguntas">
       <h2>Por si tienes preguntas</h2>
       <div class="preguntas">
         <details>
@@ -826,7 +911,7 @@
     <div class="ancho">
       <div class="columnas">
         <div><img src="recursos/semilla_logo.png" alt="Semilla" width="141" height="51">
-          <p><a href="https://semilla.in">semilla.in</a></p>
+          <p><a href="https://semilla.in">https://semilla.in</a></p>
         </div>
         <div>
           <h3>Programas</h3>
@@ -851,6 +936,37 @@
           Edge y Firefox son marcas de sus propietarios.</span></div>
     </div>
   </footer>
+
+  <script type="module">
+    // La versión, la fecha y las etiquetas se leen de GitHub. Si no responde, quedan las escritas arriba.
+    const leer = async ruta => {
+      const r = await fetch(`https://api.github.com/repos/semilla-in/${ruta}`);
+      if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
+      return r.json();
+    };
+    const fecha = (dia, idioma, forma) => new Intl.DateTimeFormat(idioma, { timeZone: 'America/Bogota', ...forma }).format(dia);
+
+    for (const programa of document.querySelectorAll('[data-repo]')) {
+      const { repo } = programa.dataset;
+      leer(`${repo}/releases/latest`).then(({ tag_name, published_at }) => {
+        const dia = new Date(published_at), tiempo = programa.querySelector('time');
+        programa.querySelector('.version a').textContent = `Versión ${tag_name.replace(/^v/, '')}`;
+        tiempo.dateTime = fecha(dia, 'en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
+        tiempo.textContent = fecha(dia, 'es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+      }).catch(() => {});
+      leer(repo).then(({ topics }) => {
+        const lista = programa.querySelector('.etiquetas');
+        lista.hidden = !topics.length;
+        lista.replaceChildren(...topics.map(nombre => {
+          const li = document.createElement('li'), a = document.createElement('a');
+          a.href = `https://github.com/topics/${encodeURIComponent(nombre)}`;
+          a.textContent = nombre;
+          li.append(a);
+          return li;
+        }));
+      }).catch(() => {});
+    }
+  </script>
 
 </body>
 
