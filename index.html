@@ -49,7 +49,6 @@
       --etiqueta: var(--linea-franja);
       --etiqueta-activa: color-mix(in oklab, var(--azul-dato) 22%, var(--franja));
       --nubes: linear-gradient(#fff0 82%, var(--blanco)), url(recursos/nubes.webp) center/cover var(--blanco);
-      --ancho-pagina: 1100px;
       --ancho-programas: 1028px;
       --margen-lateral: 1.25rem;
       --aire-franja: clamp(3rem, 6vw, 5rem);
@@ -293,9 +292,16 @@
       box-shadow: 0 24px 30px -14px #0007
     }
 
-    .hoy {
-      margin-top: 4rem;
-      text-align: center
+    /* Título pequeño y logos que presentan una sección */
+    .presenta {
+      margin-bottom: var(--aire-semilla);
+      padding-inline: var(--margen-lateral);
+
+      h2 {
+        font-size: 1.0625rem;
+        letter-spacing: normal;
+        line-height: 1.6
+      }
     }
 
     .marcas {
@@ -338,71 +344,21 @@
       margin: 0 auto 1.25rem
     }
 
-    /* Para ti: cada pregunta entra por la derecha y sale por la izquierda */
-    .motivos {
-      display: grid;
-      margin: 2rem 0 0;
-      overflow: hidden;
-      list-style: none
-    }
-
-    .motivos li {
-      grid-area: 1/1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(1rem, 3vw, 1.75rem);
-      padding: 1.5rem .5rem;
-      font-size: clamp(1.45rem, 3.4vw, 2.2rem);
-      font-weight: 700;
-      text-wrap: balance;
-      letter-spacing: -.025em;
-      line-height: 1.25;
-      animation: pasar 13.5s cubic-bezier(.3, 0, .2, 1) infinite both
-    }
-
-    .motivos li:nth-child(2) {
-      animation-delay: 4.5s
-    }
-
-    .motivos li:nth-child(3) {
-      animation-delay: 9s
-    }
-
-    .motivos .bi {
-      flex: none;
-      font-size: 1.7em
-    }
-
-    .motivos:hover li {
-      animation-play-state: paused
-    }
-
-    @keyframes pasar {
-      0% {
-        transform: translateX(100%)
-      }
-
-      7%,
-      33.333% {
-        transform: none
-      }
-
-      40.333%,
-      100% {
-        transform: translateX(-100%)
-      }
-    }
-
     /* Franjas a todo el ancho: nubes y un solo color, alternados. El contenido conserva su ancho */
     .franja {
-      padding-block: var(--aire-semilla);
       background: var(--franja)
     }
 
     .nubes {
-      padding-inline: max(var(--margen-lateral), (100% - var(--ancho-pagina)) / 2);
       background: var(--nubes)
+    }
+
+    #semilla {
+      padding-block: var(--aire-semilla)
+    }
+
+    #preguntas {
+      padding-inline: var(--margen-lateral)
     }
 
     /* Programas: los tres en un solo bloque */
@@ -626,7 +582,7 @@
     }
 
     footer {
-      background: var(--franja)
+      background: var(--nubes)
     }
 
     .columnas {
@@ -709,12 +665,6 @@
       * {
         transition: none !important
       }
-
-      .motivos li {
-        grid-area: auto;
-        justify-content: flex-start;
-        animation: none
-      }
     }
   </style>
 </head>
@@ -724,9 +674,8 @@
   <header class="barra">
     <a class="yo" href="#inicio"><img src="recursos/lucho.webp" alt="Foto de Lucho" width="52" height="52">Lucho</a>
     <nav aria-label="Secciones">
-      <a href="#semilla">Iniciativa</a>
-      <a href="#programas">Proyectos</a>
-      <a href="#herramientas">Herramientas</a>
+      <a href="#semilla">Mi iniciativa</a>
+      <a href="#programas">Mis herramientas</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <a class="pildora" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
@@ -746,22 +695,17 @@
           <li><a class="pildora clara" href="https://github.com/luiscorreal"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
           <li><a class="pildora clara" href="https://substack.com/@luiscorreal"><i class="bi bi-substack" aria-hidden="true"></i>Substack</a></li>
         </ul>
-
-        <p class="hoy">Mis proyectos</p>
-        <ul class="marcas">
-          <li><a href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla" width="105"
-                height="38"></a></li>
-          <li><a href="#programas"><img src="recursos/toolboxrightnow.webp" alt="" width="34"
-                height="34">ToolboxRightNow</a></li>
-          <li><a href="#programas"><img src="recursos/flatphpmyadmin.webp" alt="" width="30"
-                height="30">FlatPhpMyAdmin</a></li>
-          <li><a href="#programas"><img src="recursos/quickleader.webp" alt="" width="34"
-                height="34">QuickLeader</a></li>
-        </ul>
       </div>
     </section>
 
     <div class="franja" id="semilla">
+      <div class="presenta">
+        <h2>Mi iniciativa</h2>
+        <ul class="marcas">
+          <li><a href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla" width="105"
+                height="38"></a></li>
+        </ul>
+      </div>
     <div class="ancho negro">
       <h2>Plantar ideas para apoyar un mundo mejor</h2>
       <a class="placa" href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla, ir a semilla.in"
@@ -773,18 +717,20 @@
     </div>
     </div>
 
-    <section class="nubes" id="herramientas">
-      <h2>Mis herramientas son para ti si…</h2>
-      <ul class="motivos">
-        <li><i class="bi bi-folder2-open" aria-hidden="true"></i>¿Abres las mismas carpetas y programas todos los días?</li>
-        <li><i class="bi bi-exclamation-triangle" aria-hidden="true"></i>¿Temes borrar algo en el servidor equivocado?</li>
-        <li><i class="bi bi-lock" aria-hidden="true"></i>¿Quieres que tu configuración se quede en tu equipo?</li>
-      </ul>
-    </section>
-
-    <section class="franja" id="programas">
+    <section class="nubes" id="programas">
+      <div class="presenta">
+        <h2>Mis herramientas</h2>
+        <ul class="marcas">
+          <li><a href="#toolboxrightnow"><img src="recursos/toolboxrightnow.webp" alt="" width="34"
+                height="34">ToolboxRightNow</a></li>
+          <li><a href="#flatphpmyadmin"><img src="recursos/flatphpmyadmin.webp" alt="" width="30"
+                height="30">FlatPhpMyAdmin</a></li>
+          <li><a href="#quickleader"><img src="recursos/quickleader.webp" alt="" width="34"
+                height="34">QuickLeader</a></li>
+        </ul>
+      </div>
       <div class="programas">
-        <article class="programa" data-repo="ToolboxRightNow">
+        <article class="programa" id="toolboxrightnow" data-repo="ToolboxRightNow">
           <img src="recursos/toolbox_claro.webp"
             alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400"
             height="788">
@@ -810,7 +756,7 @@
             </div>
           </div>
         </article>
-        <article class="programa" data-repo="FlatPhpMyAdmin">
+        <article class="programa" id="flatphpmyadmin" data-repo="FlatPhpMyAdmin">
           <img src="recursos/flat_oscuro.webp"
             alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788">
           <div>
@@ -844,13 +790,13 @@
             </div>
           </div>
         </article>
-        <article class="programa" data-repo="QuickLeader">
+        <article class="programa" id="quickleader" data-repo="QuickLeader">
           <img src="recursos/quickleader_claro.webp"
             alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha"
             width="1400" height="788">
           <div>
             <h3>QuickLeader</h3>
-            <p class="version"><a href="https://github.com/semilla-in/QuickLeader/releases/latest">Versión 0.7.0</a> · <time datetime="2026-12-31">31 de diciembre de 2026</time></p>
+            <p class="version"><a href="https://github.com/semilla-in/QuickLeader/releases/latest">Versión 0.8.0</a> · <time datetime="2026-12-31">31 de diciembre de 2026</time></p>
             <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota
               y copia el resultado.</p>
             <ul class="etiquetas" aria-label="Etiquetas">
@@ -875,7 +821,7 @@
 
 
 
-    <section class="nubes" id="preguntas">
+    <section class="franja" id="preguntas">
       <h2>Por si tienes preguntas</h2>
       <div class="preguntas">
         <details>
