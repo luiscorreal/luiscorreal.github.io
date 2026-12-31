@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lucho (Luis Correa)</title>
   <meta name="description"
-    content="Luis Correa, en Medellín. Casi 30 años dedicado a la educación y la tecnología. Conoce Semilla, ToolboxRightNow y FlatPhpMyAdmin.">
+    content="Luis Correa, en Medellín. Casi 30 años dedicado a la educación y la tecnología. Conoce Semilla, ToolboxRightNow, FlatPhpMyAdmin y QuickLeader.">
   <meta property="og:title" content="Lucho (Luis Correa)">
   <meta property="og:description" content="Planto ideas desde la educación y la tecnología para apoyar un mundo mejor.">
   <meta property="og:type" content="website">
@@ -406,6 +406,19 @@
       box-shadow: 0 1px 2px #0002, 0 18px 30px -14px #0004
     }
 
+    /* El tercero ocupa todo el ancho: imagen a un lado y texto al otro */
+    .programa.largo {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(1.25rem, 3vw, 2.25rem)
+    }
+
+    .programa.largo h3 {
+      margin-top: 0
+    }
+
     .programa h3 {
       margin-top: 2rem;
       font-size: 1.4rem;
@@ -624,6 +637,16 @@
         grid-template-columns: minmax(0, 1fr)
       }
 
+      .programa.largo {
+        display: flex;
+        align-items: stretch;
+        gap: 0
+      }
+
+      .programa.largo h3 {
+        margin-top: 2rem
+      }
+
       .columnas {
         grid-template-columns: repeat(2, minmax(0, 1fr))
       }
@@ -687,6 +710,8 @@
                 height="34">ToolboxRightNow</a></li>
           <li><a href="#programas"><img src="recursos/flatphpmyadmin.webp" alt="" width="30"
                 height="30">FlatPhpMyAdmin</a></li>
+          <li><a href="#programas"><img src="recursos/quickleader.webp" alt="" width="34"
+                height="34">QuickLeader</a></li>
         </ul>
       </div>
     </section>
@@ -751,6 +776,25 @@
               aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
           </div>
         </article>
+        <article class="programa largo">
+          <img src="recursos/quickleader_claro.webp"
+            alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha"
+            width="1400" height="788">
+          <div>
+            <h3>QuickLeader</h3>
+            <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota
+              y copia el resultado.</p>
+            <div class="acciones">
+              <a class="boton" style="--marca:#0d8a7c"
+                href="https://github.com/semilla-in/QuickLeader/releases/latest/download/QuickLeader.zip"><span><img
+                    src="recursos/windows.png" alt="" width="26" height="26"></span>
+                <div><small>Descargar para</small><b>Windows</b></div>
+              </a>
+              <a class="boton git" href="https://github.com/semilla-in/QuickLeader"
+                aria-label="Ver detalles de QuickLeader">Ver detalles</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -770,7 +814,7 @@
         </details>
         <details>
           <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin no envía datos a ningún lugar.
+          <p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar.
             ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de
             los sitios web que agregas.</p>
         </details>
@@ -799,6 +843,7 @@
           <ul>
             <li><a href="https://github.com/semilla-in/ToolboxRightNow">ToolboxRightNow</a></li>
             <li><a href="https://github.com/semilla-in/FlatPhpMyAdmin">FlatPhpMyAdmin</a></li>
+            <li><a href="https://github.com/semilla-in/QuickLeader">QuickLeader</a></li>
           </ul>
         </div>
         <div>
