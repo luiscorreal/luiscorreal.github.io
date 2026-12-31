@@ -41,7 +41,6 @@
     :root {
       --tinta: #0b0b0c;
       --gris: #5f6063;
-      --tarjeta: #f4f4f5;
       --linea: #e8e8ea
     }
 
@@ -394,9 +393,7 @@
       flex-direction: row;
       align-items: center;
       gap: clamp(1.5rem, 4vw, 3rem);
-      padding: clamp(1.25rem, 3vw, 2.25rem);
-      border-radius: 18px;
-      background: var(--tarjeta)
+      padding: clamp(1.25rem, 3vw, 2.25rem)
     }
 
     .programa>div {
@@ -474,6 +471,7 @@
     .boton.git {
       --marca: #fff;
       color: var(--tinta);
+      box-shadow: 0 0 0 1px var(--linea), 0 10px 18px -12px #0003;
       padding-inline: 1.25rem
     }
 
@@ -828,7 +826,7 @@
     <div class="ancho">
       <div class="columnas">
         <div><img src="recursos/semilla_logo.png" alt="Semilla" width="141" height="51">
-          <p>Soy Luis Correa, Lucho. Llevo casi 30 años dedicado a la educación y la tecnología.</p>
+          <p><a href="https://semilla.in">semilla.in</a></p>
         </div>
         <div>
           <h3>Programas</h3>
