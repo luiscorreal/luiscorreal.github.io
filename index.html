@@ -385,43 +385,36 @@
     /* Programas */
     .programas {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 1.25rem;
       margin-top: 3rem
     }
 
     .programa {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
       padding: clamp(1.25rem, 3vw, 2.25rem);
       border-radius: 18px;
       background: var(--tarjeta)
     }
 
+    .programa>div {
+      flex: 1;
+      min-width: 0
+    }
+
     .programa>img {
       display: block;
-      width: 100%;
+      flex: none;
+      width: 50.4%;
       height: auto;
       border-radius: 8px;
       box-shadow: 0 1px 2px #0002, 0 18px 30px -14px #0004
     }
 
-    /* El tercero ocupa todo el ancho: imagen a un lado y texto al otro */
-    .programa.largo {
-      grid-column: 1/-1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(1.25rem, 3vw, 2.25rem)
-    }
-
-    .programa.largo h3 {
-      margin-top: 0
-    }
-
     .programa h3 {
-      margin-top: 2rem;
-      font-size: 1.4rem;
+      font-size: 1.7rem;
       letter-spacing: -.02em;
       line-height: 1.25
     }
@@ -633,18 +626,13 @@
         justify-content: space-between
       }
 
-      .programas {
-        grid-template-columns: minmax(0, 1fr)
+      .programa {
+        flex-direction: column;
+        align-items: stretch
       }
 
-      .programa.largo {
-        display: flex;
-        align-items: stretch;
-        gap: 0
-      }
-
-      .programa.largo h3 {
-        margin-top: 2rem
+      .programa>img {
+        width: 100%
       }
 
       .columnas {
@@ -741,42 +729,46 @@
           <img src="recursos/toolbox_claro.webp"
             alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400"
             height="788">
-          <h3>ToolboxRightNow</h3>
-          <p>Tus carpetas, programas y sitios web, siempre al borde de la pantalla. La barra permanece oculta y se
-            despliega al acercar el cursor.</p>
-          <div class="acciones">
-            <a class="boton" style="--marca:#0078d4"
-              href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe"><span><img
-                  src="recursos/windows.png" alt="" width="26" height="26"></span>
-              <div><small>Descargar para</small><b>Windows</b></div>
-            </a>
-            <a class="boton git" href="https://github.com/semilla-in/ToolboxRightNow"
-              aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
+          <div>
+            <h3>ToolboxRightNow</h3>
+            <p>Tus carpetas, programas y sitios web, siempre al borde de la pantalla. La barra permanece oculta y se
+              despliega al acercar el cursor.</p>
+            <div class="acciones">
+              <a class="boton" style="--marca:#0078d4"
+                href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe"><span><img
+                    src="recursos/windows.png" alt="" width="26" height="26"></span>
+                <div><small>Descargar para</small><b>Windows</b></div>
+              </a>
+              <a class="boton git" href="https://github.com/semilla-in/ToolboxRightNow"
+                aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
+            </div>
           </div>
         </article>
         <article class="programa">
           <img src="recursos/flat_claro.webp"
             alt="phpMyAdmin rediseñado, con el nombre del servidor en una franja de color" width="1400" height="788">
-          <h3>FlatPhpMyAdmin</h3>
-          <p>Un phpMyAdmin plano y moderno. Le pone un nombre y un color a cada servidor para que no confundas
-            producción con pruebas.</p>
-          <div class="acciones">
-            <a class="boton" style="--marca:#1a6fc4"
-              href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip"><span><img
-                  src="recursos/chrome.png" alt="" width="26" height="26"><img src="recursos/edge.png" alt="" width="26"
-                  height="26"></span>
-              <div><small>Descargar para</small><b>Chrome y Edge</b></div>
-            </a>
-            <a class="boton" style="--marca:#cc4a1a"
-              href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-firefox.zip"><span><img
-                  src="recursos/firefox.png" alt="" width="26" height="26"></span>
-              <div><small>Descargar para</small><b>Firefox</b></div>
-            </a>
-            <a class="boton git" href="https://github.com/semilla-in/FlatPhpMyAdmin"
-              aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
+          <div>
+            <h3>FlatPhpMyAdmin</h3>
+            <p>Un phpMyAdmin plano y moderno. Le pone un nombre y un color a cada servidor para que no confundas
+              producción con pruebas.</p>
+            <div class="acciones">
+              <a class="boton" style="--marca:#1a6fc4"
+                href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip"><span><img
+                    src="recursos/chrome.png" alt="" width="26" height="26"><img src="recursos/edge.png" alt="" width="26"
+                    height="26"></span>
+                <div><small>Descargar para</small><b>Chrome y Edge</b></div>
+              </a>
+              <a class="boton" style="--marca:#cc4a1a"
+                href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-firefox.zip"><span><img
+                    src="recursos/firefox.png" alt="" width="26" height="26"></span>
+                <div><small>Descargar para</small><b>Firefox</b></div>
+              </a>
+              <a class="boton git" href="https://github.com/semilla-in/FlatPhpMyAdmin"
+                aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
+            </div>
           </div>
         </article>
-        <article class="programa largo">
+        <article class="programa">
           <img src="recursos/quickleader_claro.webp"
             alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha"
             width="1400" height="788">
