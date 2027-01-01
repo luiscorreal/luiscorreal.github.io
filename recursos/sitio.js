@@ -29,7 +29,8 @@ const fecha = (dia, idioma, forma) => new Intl.DateTimeFormat(idioma, { timeZone
 
 for (const programa of document.querySelectorAll('[data-repo]')) {
   const { repo } = programa.dataset;
-  leer(`${repo}/releases/latest`).then(({ tag_name, published_at }) => {
+  // Solo tienen versión los que la muestran
+  if (programa.querySelector('.version')) leer(`${repo}/releases/latest`).then(({ tag_name, published_at }) => {
     const dia = new Date(published_at), tiempo = programa.querySelector('time'), version = programa.querySelector('.version'), numero = tag_name.replace(/^v/, '');
     version.textContent = `v${numero}`;
     version.ariaLabel = `Versión ${numero} de ${repo}`;

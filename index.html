@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lucho (Luis Correa)</title>
   <meta name="description"
-    content="Luis Correa, en Medellín. Casi 30 años dedicado a la educación y la tecnología. Conoce Semilla, ToolboxRightNow, FlatPhpMyAdmin y QuickLeader.">
+    content="Luis Correa, en Medellín. Casi 30 años dedicado a la educación y la tecnología. Conoce Semilla, ToolboxRightNow, FlatPhpMyAdmin, QuickLeader, GIMP Add-ons e Inkscape Add-ons.">
   <meta property="og:title" content="Lucho (Luis Correa)">
   <meta property="og:description" content="Planto ideas desde la educación y la tecnología para apoyar un mundo mejor.">
   <meta property="og:type" content="website">
@@ -28,7 +28,6 @@
         <a href="#inicio">Inicio</a>
         <a href="#semilla">Mi iniciativa</a>
         <a href="herramientas/" data-bloque="programas">Mis herramientas</a>
-        <a href="#preguntas">Preguntas</a>
       </nav>
       <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </header>
@@ -138,77 +137,50 @@
               <a class="boton" href="herramientas/quickleader/" aria-label="Ver detalles de QuickLeader">Ver detalles</a>
             </div>
           </article>
+          <article class="tarjeta" id="gimpaddons" data-repo="GimpAddons">
+            <div class="muestra"><img src="herramientas/gimpaddons/menu_capa.webp" alt="GIMP con un paisaje de montañas y el menú Capa abierto, con las acciones para combinar y exportar capas" width="1920" height="1020"></div>
+            <div class="nombre">
+              <h3>GIMP Add-ons</h3>
+            </div>
+            <p>Complementos para GIMP 3. Selecciona varias capas, combínalas en una sola o expórtalas como PNG, juntas o por separado.</p>
+            <ul class="etiquetas" aria-label="Etiquetas">
+              <li><a href="https://github.com/topics/gimp">gimp</a></li>
+              <li><a href="https://github.com/topics/gimp-plugin">gimp-plugin</a></li>
+              <li><a href="https://github.com/topics/layers">layers</a></li>
+              <li><a href="https://github.com/topics/png">png</a></li>
+              <li><a href="https://github.com/topics/python">python</a></li>
+            </ul>
+            <div class="acciones">
+              <span aria-hidden="true">Descarga para</span>
+              <ul aria-label="Descargas de GIMP Add-ons">
+                <li><a class="descarga" style="--marca:var(--gimp)" href="https://github.com/semilla-in/GimpAddons/archive/refs/heads/main.zip" title="Descargar para GIMP 3" aria-label="Descargar GIMP Add-ons para GIMP 3"><i class="simbolo gimp" aria-hidden="true"></i></a></li>
+              </ul>
+              <a class="boton" href="herramientas/gimpaddons/" aria-label="Ver detalles de GIMP Add-ons">Ver detalles</a>
+            </div>
+          </article>
+          <article class="tarjeta" id="inkscapeaddons" data-repo="InkscapeAddons">
+            <div class="muestra"><img src="herramientas/inkscapeaddons/menu_extensiones.webp" alt="Inkscape con un paisaje de montañas y el menú Extensiones abierto, donde aparece Pegar SVG desde texto" width="1920" height="1020"></div>
+            <div class="nombre">
+              <h3>Inkscape Add-ons</h3>
+            </div>
+            <p>Extensiones para Inkscape. Pega el código de un SVG y conviértelo en un dibujo editable, o importa imágenes WebP.</p>
+            <ul class="etiquetas" aria-label="Etiquetas">
+              <li><a href="https://github.com/topics/inkscape">inkscape</a></li>
+              <li><a href="https://github.com/topics/inkscape-extension">inkscape-extension</a></li>
+              <li><a href="https://github.com/topics/python">python</a></li>
+              <li><a href="https://github.com/topics/svg">svg</a></li>
+              <li><a href="https://github.com/topics/webp">webp</a></li>
+            </ul>
+            <div class="acciones">
+              <span aria-hidden="true">Descarga para</span>
+              <ul aria-label="Descargas de Inkscape Add-ons">
+                <li><a class="descarga" style="--marca:var(--inkscape)" href="https://github.com/semilla-in/InkscapeAddons/archive/refs/heads/main.zip" title="Descargar para Inkscape" aria-label="Descargar Inkscape Add-ons para Inkscape"><i class="simbolo inkscape" aria-hidden="true"></i></a></li>
+              </ul>
+              <a class="boton" href="herramientas/inkscapeaddons/" aria-label="Ver detalles de Inkscape Add-ons">Ver detalles</a>
+            </div>
+          </article>
         </div>
         <p class="ver-todas"><a class="boton lleno" href="herramientas/">Ver todas las herramientas</a></p>
-      </section>
-
-      <section id="preguntas" tabindex="-1" aria-labelledby="t-preguntas">
-        <div class="cabeza">
-          <p class="rotulo">Preguntas frecuentes</p>
-          <h2 id="t-preguntas">Por si tienes preguntas</h2>
-        </div>
-        <div class="preguntas">
-          <div>
-            <h3>Todos los programas</h3>
-            <details>
-              <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar. ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de los sitios web que agregas.</p>
-            </details>
-            <details>
-              <summary>¿Por qué Windows puede mostrar una advertencia?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Porque ToolboxRightNow y QuickLeader no tienen firma digital. La advertencia puede aparecer la primera vez que los abres.</p>
-            </details>
-            <details>
-              <summary>¿Cómo los actualizo sin perder lo mío?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Cierra el programa y reemplaza el archivo o la carpeta por la versión nueva. En Chrome y Edge, pulsa además recargar en la página de extensiones. Tus preferencias se conservan.</p>
-            </details>
-          </div>
-          <div>
-            <h3>ToolboxRightNow</h3>
-            <details>
-              <summary>¿Tengo que instalarlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>No. Guarda el archivo en una carpeta fija y ábrelo. Se ha probado en Windows 11 y requiere .NET Framework 4.5 o posterior.</p>
-            </details>
-            <details>
-              <summary>¿Puedo abrir todo lo de un proyecto a la vez?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Sí. Un espacio de trabajo reúne sus carpetas, archivos, programas y sitios web, y los abre con un clic.</p>
-            </details>
-            <details>
-              <summary>¿Puedo pasar mi barra a otro equipo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Sí. Exporta tu configuración en un solo archivo e impórtala en el otro equipo.</p>
-            </details>
-          </div>
-          <div>
-            <h3>FlatPhpMyAdmin</h3>
-            <details>
-              <summary>¿Puedo volver al phpMyAdmin original?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Sí. Un interruptor lo devuelve al instante. La extensión solo cambia cómo se ve en tu navegador, y solo en los sitios donde la actives.</p>
-            </details>
-            <details>
-              <summary>¿Se queda instalada en Firefox?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En Chrome y Edge sí permanece.</p>
-            </details>
-            <details>
-              <summary>¿Con qué versiones funciona?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Requiere Chrome o Edge 123, o Firefox 128, o posteriores. Se ha probado con phpMyAdmin 5.2.1 y su tema predeterminado; con otras versiones o temas puede verse distinto.</p>
-            </details>
-          </div>
-          <div>
-            <h3>QuickLeader</h3>
-            <details>
-              <summary>¿Qué necesito para usarlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Windows de 64 bits con .NET Framework 4.8, que Windows 11 ya incluye. Extrae la carpeta y abre el programa; no hay que instalarlo.</p>
-            </details>
-            <details>
-              <summary>¿El dictado necesita internet?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>No. Tu voz se convierte en texto en tu propio equipo. El español viene incluido; inglés, chino, hindi y francés se descargan una sola vez, si los pides. El dictado no agrega signos de puntuación.</p>
-            </details>
-            <details>
-              <summary>¿Puedo seguir editando una imagen después?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Sí. Guárdala como proyecto y conservas sus páginas, etiquetas, notas, textos y marcas. En Elementos puedes cambiar su orden o eliminarlos.</p>
-            </details>
-          </div>
-        </div>
       </section>
     </main>
   </div>
@@ -218,11 +190,11 @@
     <div class="ancho">
       <div class="columnas">
         <div class="marca"><img src="recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
-        <div><h2>Secciones</h2><ul><li><a href="#semilla">Mi iniciativa</a></li><li><a href="herramientas/">Mis herramientas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-        <div><h2>Programas</h2><ul><li><a href="herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="herramientas/quickleader/">QuickLeader</a></li></ul></div>
+        <div><h2>Secciones</h2><ul><li><a href="#semilla">Mi iniciativa</a></li><li><a href="herramientas/">Mis herramientas</a></li></ul></div>
+        <div><h2>Programas</h2><ul><li><a href="herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="herramientas/quickleader/">QuickLeader</a></li><li><a href="herramientas/gimpaddons/">GIMP Add-ons</a></li><li><a href="herramientas/inkscapeaddons/">Inkscape Add-ons</a></li></ul></div>
         <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
       </div>
-      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge y Firefox son marcas de sus propietarios.</span></div>
+      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge, Firefox, GIMP e Inkscape son marcas de sus propietarios.</span></div>
     </div>
   </footer>
   <!-- /pie -->

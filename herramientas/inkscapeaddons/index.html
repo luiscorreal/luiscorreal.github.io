@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkscape Add-ons | Lucho (Luis Correa)</title>
+  <meta name="description" content="Pega código SVG como dibujo e importa imágenes WebP.">
+  <meta property="og:title" content="Inkscape Add-ons">
+  <meta property="og:description" content="Pega código SVG como dibujo e importa imágenes WebP.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luiscorreal.github.io/herramientas/inkscapeaddons/">
+  <meta property="og:image" content="https://luiscorreal.github.io/herramientas/inkscapeaddons/menu_extensiones.webp">
+  <link rel="canonical" href="https://luiscorreal.github.io/herramientas/inkscapeaddons/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preload" href="../../recursos/sourceserif4-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../recursos/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../recursos/estilo.css">
+</head>
+
+<body>
+  <div class="lienzo">
+    <header class="barra ancho">
+      <a class="yo" href="../../"><img src="../../recursos/lucho.webp" alt="Foto de Lucho" width="42" height="42">Lucho</a>
+      <nav aria-label="Secciones">
+        <a href="../../">Inicio</a>
+        <a href="../../#semilla">Mi iniciativa</a>
+        <a href="../../herramientas/" aria-current="true">Mis herramientas</a>
+      </nav>
+      <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </header>
+
+    <main class="ancho">
+      <nav class="migas" aria-label="Ruta"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Mis herramientas</a></li><li><a href="./" aria-current="page">Inkscape Add-ons</a></li></ol></nav>
+      <section class="ficha" data-repo="InkscapeAddons" aria-labelledby="t-programa">
+        <div>
+          <header class="titular">
+            <i class="simbolo inkscape" aria-hidden="true"></i>
+            <div>
+              <h1 id="t-programa">Inkscape Add-ons</h1>
+              <p>Pega código SVG como dibujo e importa imágenes WebP.</p>
+            </div>
+          </header>
+          <p class="resumen">Inkscape Add-ons es un conjunto de dos extensiones para Inkscape. Una convierte en dibujo editable el código SVG que copiaste como texto; la otra abre imágenes WebP y las deja incrustadas en el documento.</p>
+          <ul class="etiquetas" aria-label="Etiquetas"><li><a href="https://github.com/topics/inkscape">inkscape</a></li><li><a href="https://github.com/topics/inkscape-extension">inkscape-extension</a></li><li><a href="https://github.com/topics/python">python</a></li><li><a href="https://github.com/topics/svg">svg</a></li><li><a href="https://github.com/topics/webp">webp</a></li></ul>
+          <div class="acciones" id="descarga" tabindex="-1">
+            <span aria-hidden="true">Descarga para</span>
+            <ul aria-label="Descargas de Inkscape Add-ons"><li><a class="descarga" style="--marca:var(--inkscape)" href="https://github.com/semilla-in/InkscapeAddons/archive/refs/heads/main.zip" title="Descargar para Inkscape" aria-label="Descargar Inkscape Add-ons para Inkscape"><i class="simbolo inkscape" aria-hidden="true"></i></a></li></ul>
+            <div class="repositorio"><span aria-hidden="true">/</span><span aria-hidden="true">Ver en</span><a class="descarga" style="--marca:var(--github)" href="https://github.com/semilla-in/InkscapeAddons" title="Ver en GitHub" aria-label="Ver Inkscape Add-ons en GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></div>
+          </div>
+        </div>
+        <div class="muestra"><img src="menu_extensiones.webp" alt="Inkscape con un paisaje de montañas pegado desde código SVG y el menú Extensiones abierto, donde aparece Pegar SVG desde texto" width="1920" height="1020"></div>
+      </section>
+      <section class="documento" data-programa="InkscapeAddons" aria-label="Sobre Inkscape Add-ons">
+        <nav class="indice" aria-label="En esta página"><p>En esta página</p><ul><li><a href="#caracteristicas">Características</a></li><li><a href="#instalacion">Instalación</a></li><li><a href="#primeros-pasos">Primeros pasos</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="#creditos-y-licencia">Créditos y licencia</a></li></ul></nav>
+        <div class="prosa">
+<section id="caracteristicas" tabindex="-1" aria-labelledby="t-caracteristicas">
+<h2 id="t-caracteristicas">Características</h2>
+<ul class="rasgos">
+<li><strong>Pegar SVG desde texto</strong> Copia el código de una página, un chat o un editor y conviértelo en objetos que puedes editar.</li>
+<li><strong>Encuentra el código</strong> No importa si lo copiaste con texto alrededor. También reconoce un SVG incluido en una hoja de estilos.</li>
+<li><strong>Tamaño real</strong> El dibujo conserva sus medidas y queda en el centro de lo que estás viendo.</li>
+<li><strong>Varios a la vez</strong> Si el texto trae más de un SVG, los pega uno al lado del otro.</li>
+<li><strong>Tolera errores</strong> Si el código está incompleto, pega lo que se puede leer y te avisa.</li>
+<li><strong>Importar WebP</strong> Abre imágenes WebP con su transparencia y su orientación correcta. Quedan dentro del SVG, sin archivos aparte.</li>
+</ul>
+</section>
+<section id="instalacion" tabindex="-1" aria-labelledby="t-instalacion">
+<h2 id="t-instalacion">Instalación</h2>
+<ol class="pasos">
+<li><span><a href="#descarga">Descarga las extensiones</a> y extrae el ZIP.</span></li>
+<li><span>En Inkscape, abre <strong>Edición</strong> &gt; <strong>Preferencias</strong> &gt; <strong>Sistema</strong> y busca la carpeta de extensiones de usuario.</span></li>
+<li><span>Copia en ella los archivos <code>.inx</code> y <code>.py</code> de <code>paste-svg-text</code> y de <code>Inkscape-WebP</code>. Puedes instalar solo una de las dos.</span></li>
+<li><span>Cierra Inkscape y vuelve a abrirlo.</span></li>
+</ol>
+<p>En Windows, la carpeta suele ser <code>%APPDATA%\inkscape\extensions</code>.</p>
+<p>Para actualizar, reemplaza los archivos por los nuevos.</p>
+<p>Se han probado en Inkscape 1.4.4 para Windows, con el Python que trae incluido. Para importar WebP, ese Python necesita Pillow con soporte WebP; en esa versión ya viene.</p>
+</section>
+<section id="primeros-pasos" tabindex="-1" aria-labelledby="t-primeros-pasos">
+<h2 id="t-primeros-pasos">Primeros pasos</h2>
+<ol class="pasos">
+<li><span>Copia el código de un SVG.</span></li>
+<li><span>En Inkscape, abre el menú <strong>Extensiones</strong> y elige <strong>Pegar SVG desde texto</strong>.</span></li>
+<li><span>Mueve, cambia o desagrupa el dibujo como cualquier otro objeto.</span></li>
+</ol>
+<div class="tabla"><table aria-label="Primeros pasos">
+<thead><tr><th scope="col">Para…</th><th scope="col">Haz esto</th></tr></thead>
+<tbody>
+<tr><th scope="row">Separar las partes del dibujo pegado</th><td>Selecciónalo y pulsa Ctrl + Mayús + G</td></tr>
+<tr><th scope="row">Importar una imagen WebP</th><td><strong>Archivo</strong> &gt; <strong>Importar</strong> y elige el archivo</td></tr>
+<tr><th scope="row">Elegir este importador si hay otro</th><td>En el filtro de formatos, selecciona <strong>WebP (PNG incrustado) (*.webp)</strong></td></tr>
+</tbody>
+</table></div>
+<p>La imagen WebP se guarda como PNG dentro del documento, así que el SVG puede pesar más. No se convierte en trazos, y de una animación solo se importa el primer cuadro.</p>
+</section>
+<section id="privacidad" tabindex="-1" aria-labelledby="t-privacidad">
+<h2 id="t-privacidad">Privacidad</h2>
+<p>Las extensiones trabajan en tu computador y no envían nada por internet. <strong>Pegar SVG desde texto</strong> lee el portapapeles solo cuando la ejecutas.</p>
+</section>
+<section id="preguntas-frecuentes" tabindex="-1" aria-labelledby="t-preguntas-frecuentes">
+<h2 id="t-preguntas-frecuentes">Preguntas frecuentes</h2>
+<details>
+<summary>Las instalé y no aparecen. ¿Qué reviso?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>Que los archivos <code>.inx</code> y <code>.py</code> estén juntos en la carpeta de extensiones de usuario, la que muestra <strong>Edición</strong> &gt; <strong>Preferencias</strong> &gt; <strong>Sistema</strong>. Después, cierra Inkscape y vuelve a abrirlo.</p>
+</details>
+<details>
+<summary>¿De dónde puedo copiar el código SVG?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>De cualquier lugar que te deje copiarlo como texto: una página, un chat o un editor. Si hay otro texto alrededor, la extensión lo ignora.</p>
+</details>
+<details>
+<summary>¿Qué partes del código no se pegan?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>Los programas, las animaciones hechas con ellos y los datos internos del archivo. Solo entra el dibujo.</p>
+</details>
+<details>
+<summary>¿Qué pasa si el código está incompleto?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>La extensión pega lo que se puede leer y te avisa para que revises el resultado.</p>
+</details>
+<details>
+<summary>¿Importar un WebP lo convierte en trazos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>No. Queda como una imagen PNG dentro del documento. De una animación solo se importa el primer cuadro.</p>
+</details>
+<details>
+<summary>¿Con qué versiones funcionan?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>Se han probado en Inkscape 1.4.4 para Windows, con el Python que trae incluido.</p>
+</details>
+</section>
+<section id="creditos-y-licencia" tabindex="-1" aria-labelledby="t-creditos-y-licencia">
+<h2 id="t-creditos-y-licencia">Créditos y licencia</h2>
+<p>Inkscape Add-ons se distribuye con <a href="https://github.com/semilla-in/InkscapeAddons/blob/HEAD/LICENSE">licencia MIT</a>, © 2026 semilla.in.</p>
+<p>Inkscape y su logo pertenecen a <a href="https://inkscape.org">sus autores</a>. Aquí solo indican compatibilidad: este proyecto no está afiliado a ellos.</p>
+</section>
+        </div>
+      </section>
+      <section class="otras" aria-labelledby="t-otras">
+        <h2 id="t-otras">Otras herramientas</h2>
+        <ul><li><a href="../toolboxrightnow/"><img src="../toolboxrightnow/logo.webp" alt="" width="48" height="48"><strong>ToolboxRightNow</strong><span>Tus carpetas, programas y sitios web, siempre al borde de la pantalla.</span></a></li><li><a href="../flatphpmyadmin/"><img src="../flatphpmyadmin/icon_128.webp" alt="" width="48" height="48"><strong>FlatPhpMyAdmin</strong><span>Un phpMyAdmin plano y moderno, que te muestra en qué servidor estás.</span></a></li><li><a href="../quickleader/"><img src="../quickleader/logo.webp" alt="" width="48" height="48"><strong>QuickLeader</strong><span>Señala y explica lo importante de una imagen, y pégala donde quieras.</span></a></li><li><a href="../gimpaddons/"><i class="simbolo gimp" aria-hidden="true"></i><strong>GIMP Add-ons</strong><span>Combina y exporta solo las capas que selecciones.</span></a></li></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="ancho">
+      <div class="columnas">
+        <div class="marca"><img src="../../recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
+        <div><h2>Secciones</h2><ul><li><a href="../../#semilla">Mi iniciativa</a></li><li><a href="../../herramientas/">Mis herramientas</a></li></ul></div>
+        <div><h2>Programas</h2><ul><li><a href="../../herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="../../herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="../../herramientas/quickleader/">QuickLeader</a></li><li><a href="../../herramientas/gimpaddons/">GIMP Add-ons</a></li><li><a href="../../herramientas/inkscapeaddons/">Inkscape Add-ons</a></li></ul></div>
+        <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
+      </div>
+      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge, Firefox, GIMP e Inkscape son marcas de sus propietarios.</span></div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../recursos/sitio.js"></script>
+</body>
+
+</html>

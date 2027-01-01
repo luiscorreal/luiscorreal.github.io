@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIMP Add-ons | Lucho (Luis Correa)</title>
+  <meta name="description" content="Combina y exporta solo las capas que selecciones.">
+  <meta property="og:title" content="GIMP Add-ons">
+  <meta property="og:description" content="Combina y exporta solo las capas que selecciones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luiscorreal.github.io/herramientas/gimpaddons/">
+  <meta property="og:image" content="https://luiscorreal.github.io/herramientas/gimpaddons/menu_capa.webp">
+  <link rel="canonical" href="https://luiscorreal.github.io/herramientas/gimpaddons/">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="preload" href="../../recursos/sourceserif4-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../recursos/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../../recursos/estilo.css">
+</head>
+
+<body>
+  <div class="lienzo">
+    <header class="barra ancho">
+      <a class="yo" href="../../"><img src="../../recursos/lucho.webp" alt="Foto de Lucho" width="42" height="42">Lucho</a>
+      <nav aria-label="Secciones">
+        <a href="../../">Inicio</a>
+        <a href="../../#semilla">Mi iniciativa</a>
+        <a href="../../herramientas/" aria-current="true">Mis herramientas</a>
+      </nav>
+      <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </header>
+
+    <main class="ancho">
+      <nav class="migas" aria-label="Ruta"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Mis herramientas</a></li><li><a href="./" aria-current="page">GIMP Add-ons</a></li></ol></nav>
+      <section class="ficha" data-repo="GimpAddons" aria-labelledby="t-programa">
+        <div>
+          <header class="titular">
+            <i class="simbolo gimp" aria-hidden="true"></i>
+            <div>
+              <h1 id="t-programa">GIMP Add-ons</h1>
+              <p>Combina y exporta solo las capas que selecciones.</p>
+            </div>
+          </header>
+          <p class="resumen">GIMP Add-ons es un conjunto de complementos para GIMP 3. Agregan al menú <strong>Capa</strong> tres acciones para trabajar con varias capas a la vez: combinarlas, exportarlas como PNG y repetir la última exportación.</p>
+          <ul class="etiquetas" aria-label="Etiquetas"><li><a href="https://github.com/topics/gimp">gimp</a></li><li><a href="https://github.com/topics/gimp-plugin">gimp-plugin</a></li><li><a href="https://github.com/topics/layers">layers</a></li><li><a href="https://github.com/topics/png">png</a></li><li><a href="https://github.com/topics/python">python</a></li></ul>
+          <div class="acciones" id="descarga" tabindex="-1">
+            <span aria-hidden="true">Descarga para</span>
+            <ul aria-label="Descargas de GIMP Add-ons"><li><a class="descarga" style="--marca:var(--gimp)" href="https://github.com/semilla-in/GimpAddons/archive/refs/heads/main.zip" title="Descargar para GIMP 3" aria-label="Descargar GIMP Add-ons para GIMP 3"><i class="simbolo gimp" aria-hidden="true"></i></a></li></ul>
+            <div class="repositorio"><span aria-hidden="true">/</span><span aria-hidden="true">Ver en</span><a class="descarga" style="--marca:var(--github)" href="https://github.com/semilla-in/GimpAddons" title="Ver en GitHub" aria-label="Ver GIMP Add-ons en GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></div>
+          </div>
+        </div>
+        <div class="muestra"><img src="menu_capa.webp" alt="GIMP con un paisaje de montañas en ocho capas, dos de ellas seleccionadas, y el menú Capa abierto con las acciones para combinarlas y exportarlas" width="1920" height="1020"></div>
+      </section>
+      <section class="documento" data-programa="GimpAddons" aria-label="Sobre GIMP Add-ons">
+        <nav class="indice" aria-label="En esta página"><p>En esta página</p><ul><li><a href="#caracteristicas">Características</a></li><li><a href="#instalacion">Instalación</a></li><li><a href="#primeros-pasos">Primeros pasos</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="#creditos-y-licencia">Créditos y licencia</a></li></ul></nav>
+        <div class="prosa">
+<section id="caracteristicas" tabindex="-1" aria-labelledby="t-caracteristicas">
+<h2 id="t-caracteristicas">Características</h2>
+<div class="con-imagen">
+<ul class="rasgos">
+<li><strong>Combinar capas separadas</strong> Une en una sola las capas visibles que selecciones, aunque no estén una junto a la otra. El resultado queda en el lugar de la capa superior, con su nombre.</li>
+<li><strong>Un PNG o varios</strong> Exporta las capas seleccionadas juntas en un solo archivo, o cada una en el suyo, con transparencia.</li>
+<li><strong>Nombres listos para usar</strong> Con un PNG por capa, cada archivo toma el nombre de su capa en minúsculas, sin tildes ni espacios.</li>
+<li><strong>Recorte y escala</strong> Quita el borde transparente y cambia el tamaño del PNG al exportar.</li>
+<li><strong>Repetir la exportación</strong> Después de un cambio, vuelve a guardar las mismas capas en los mismos archivos, sin pasar por el diálogo.</li>
+<li><strong>Tu imagen no cambia al exportar</strong> El complemento trabaja sobre una copia.</li>
+<li><strong>Aviso antes de reemplazar</strong> Si un archivo ya existe, pregunta antes de escribir encima.</li>
+</ul>
+<img src="dialogo_exportar.webp" alt="Diálogo Exportar capas seleccionadas como PNG, con la carpeta, el tipo de salida, el nombre, el recorte y la escala" width="520" height="412" loading="lazy">
+</div>
+</section>
+<section id="instalacion" tabindex="-1" aria-labelledby="t-instalacion">
+<h2 id="t-instalacion">Instalación</h2>
+<ol class="pasos">
+<li><span><a href="#descarga">Descarga los complementos</a> y extrae el ZIP.</span></li>
+<li><span>En GIMP, abre <strong>Editar</strong> &gt; <strong>Preferencias</strong> &gt; <strong>Carpetas</strong> &gt; <strong>Complementos</strong> para ver dónde se guardan.</span></li>
+<li><span>Copia en esa ubicación las carpetas <code>combinar-capas-seleccionadas</code> y <code>exportar-capas-seleccionadas</code>, completas. Puedes instalar solo una.</span></li>
+<li><span>Cierra GIMP y vuelve a abrirlo.</span></li>
+</ol>
+<p>En Windows, la carpeta suele ser <code>%APPDATA%\GIMP\3.2\plug-ins</code>. El número cambia con la versión de GIMP.</p>
+<p>Para actualizar, reemplaza las carpetas por las nuevas.</p>
+<p>Requiere GIMP 3; no funciona con GIMP 2.10. Se ha probado en GIMP 3.2.8 para Windows.</p>
+</section>
+<section id="primeros-pasos" tabindex="-1" aria-labelledby="t-primeros-pasos">
+<h2 id="t-primeros-pasos">Primeros pasos</h2>
+<ol class="pasos">
+<li><span>Abre una imagen con varias capas.</span></li>
+<li><span>En el panel <strong>Capas</strong>, selecciona dos o más con Ctrl + clic.</span></li>
+<li><span>Abre el menú <strong>Capa</strong> y elige <strong>Exportar capas seleccionadas como PNG…</strong></span></li>
+<li><span>Elige la carpeta y pulsa <strong>Aceptar</strong>.</span></li>
+</ol>
+<div class="tabla"><table aria-label="Primeros pasos">
+<thead><tr><th scope="col">Para…</th><th scope="col">Haz esto</th></tr></thead>
+<tbody>
+<tr><th scope="row">Unir las capas seleccionadas</th><td><strong>Capa</strong> &gt; <strong>Combinar capas seleccionadas</strong></td></tr>
+<tr><th scope="row">Guardar cada capa en su archivo</th><td>En el diálogo, marca <strong>Un PNG por capa</strong></td></tr>
+<tr><th scope="row">Quitar el borde transparente</th><td>Marca <strong>Recortar al contenido</strong></td></tr>
+<tr><th scope="row">Exportar también las capas ocultas</th><td>Marca <strong>Incluir capas ocultas</strong></td></tr>
+<tr><th scope="row">Exportar de nuevo tras un cambio</th><td><strong>Capa</strong> &gt; <strong>Repetir la última exportación de capas</strong></td></tr>
+</tbody>
+</table></div>
+<p>Las mismas acciones están en el menú del panel <strong>Capas</strong>. Si combinas por error, Ctrl + Z devuelve las capas originales.</p>
+</section>
+<section id="privacidad" tabindex="-1" aria-labelledby="t-privacidad">
+<h2 id="t-privacidad">Privacidad</h2>
+<p>Los complementos trabajan en tu computador y no envían nada por internet. Para repetir una exportación, guardan dentro de la imagen abierta la carpeta, las opciones y las capas usadas.</p>
+</section>
+<section id="preguntas-frecuentes" tabindex="-1" aria-labelledby="t-preguntas-frecuentes">
+<h2 id="t-preguntas-frecuentes">Preguntas frecuentes</h2>
+<details>
+<summary>¿Funciona con GIMP 2.10?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>No. Requiere GIMP 3. Se ha probado en GIMP 3.2.8 para Windows.</p>
+</details>
+<details>
+<summary>Lo instalé y no aparece en el menú Capa. ¿Qué reviso?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>Que hayas copiado las carpetas completas, con su nombre original, en una de las ubicaciones que muestra <strong>Editar</strong> &gt; <strong>Preferencias</strong> &gt; <strong>Carpetas</strong> &gt; <strong>Complementos</strong>. Después, cierra GIMP y vuelve a abrirlo.</p>
+</details>
+<details>
+<summary>¿Por qué no puedo pulsar «Combinar capas seleccionadas»?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>Porque necesita dos o más capas seleccionadas. Agrégalas con Ctrl + clic en el panel <strong>Capas</strong>. Solo une las que estén visibles.</p>
+</details>
+<details>
+<summary>¿Exportar modifica mis capas?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>No. El complemento trabaja sobre una copia. Combinar sí las une, pero Ctrl + Z devuelve las originales.</p>
+</details>
+<details>
+<summary>¿Puedo repetir una exportación después de cerrar la imagen?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>No. La última exportación se recuerda solo mientras la imagen está abierta. Al abrirla de nuevo, usa primero <strong>Exportar capas seleccionadas como PNG…</strong></p>
+</details>
+<details>
+<summary>¿Puedo exportar en otro formato?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+<p>No, solo en PNG, que conserva la transparencia.</p>
+</details>
+</section>
+<section id="creditos-y-licencia" tabindex="-1" aria-labelledby="t-creditos-y-licencia">
+<h2 id="t-creditos-y-licencia">Créditos y licencia</h2>
+<p>GIMP Add-ons se distribuye con <a href="https://github.com/semilla-in/GimpAddons/blob/HEAD/LICENSE">licencia MIT</a>, © 2026 semilla.in.</p>
+<p>GIMP y su logo pertenecen a <a href="https://www.gimp.org">sus autores</a>. Aquí solo indican compatibilidad: este proyecto no está afiliado a ellos.</p>
+</section>
+        </div>
+      </section>
+      <section class="otras" aria-labelledby="t-otras">
+        <h2 id="t-otras">Otras herramientas</h2>
+        <ul><li><a href="../toolboxrightnow/"><img src="../toolboxrightnow/logo.webp" alt="" width="48" height="48"><strong>ToolboxRightNow</strong><span>Tus carpetas, programas y sitios web, siempre al borde de la pantalla.</span></a></li><li><a href="../flatphpmyadmin/"><img src="../flatphpmyadmin/icon_128.webp" alt="" width="48" height="48"><strong>FlatPhpMyAdmin</strong><span>Un phpMyAdmin plano y moderno, que te muestra en qué servidor estás.</span></a></li><li><a href="../quickleader/"><img src="../quickleader/logo.webp" alt="" width="48" height="48"><strong>QuickLeader</strong><span>Señala y explica lo importante de una imagen, y pégala donde quieras.</span></a></li><li><a href="../inkscapeaddons/"><i class="simbolo inkscape" aria-hidden="true"></i><strong>Inkscape Add-ons</strong><span>Pega código SVG como dibujo e importa imágenes WebP.</span></a></li></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="ancho">
+      <div class="columnas">
+        <div class="marca"><img src="../../recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
+        <div><h2>Secciones</h2><ul><li><a href="../../#semilla">Mi iniciativa</a></li><li><a href="../../herramientas/">Mis herramientas</a></li></ul></div>
+        <div><h2>Programas</h2><ul><li><a href="../../herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="../../herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="../../herramientas/quickleader/">QuickLeader</a></li><li><a href="../../herramientas/gimpaddons/">GIMP Add-ons</a></li><li><a href="../../herramientas/inkscapeaddons/">Inkscape Add-ons</a></li></ul></div>
+        <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
+      </div>
+      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge, Firefox, GIMP e Inkscape son marcas de sus propietarios.</span></div>
+    </div>
+  </footer>
+
+  <script type="module" src="../../recursos/sitio.js"></script>
+</body>
+
+</html>
