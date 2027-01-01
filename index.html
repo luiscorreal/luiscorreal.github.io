@@ -16,389 +16,23 @@
   <link rel="icon" href="favicon.ico">
   <link rel="preload" href="recursos/sourceserif4-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="recursos/bootstrap-icons/bootstrap-icons.min.css">
-  <style>
-    @layer base, estructura, piezas;
-
-    @font-face { font-family: "Nunito Sans"; font-weight: 400; font-display: swap; src: url(recursos/nunitosans-regular.woff) format("woff") }
-    @font-face { font-family: "Nunito Sans"; font-weight: 600; font-display: swap; src: url(recursos/nunitosans-semibold.woff) format("woff") }
-    @font-face { font-family: "Nunito Sans"; font-weight: 700; font-display: swap; src: url(recursos/nunitosans-bold.woff) format("woff") }
-
-    @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(recursos/sourceserif4-semibold.woff2) format("woff2") }
-
-    :root {
-      color-scheme: light;
-      /* Colores base: los demás se derivan de estos */
-      --crema: #faf8f4;
-      --papel: #fffefb;
-      --durazno: #f4dfc8;
-      --verde: #265f5c;
-      --barro: #a14a2f;
-      --tinta: #1c211f;
-      /* El color de cada plataforma, con contraste suficiente para el icono blanco */
-      --windows: #0078d4;
-      --chrome: #4285f4;
-      --edge: #0b7f96;
-      --firefox: #e66000;
-
-      --gris: color-mix(in oklab, var(--tinta) 74%, var(--crema));
-      --linea: color-mix(in oklab, var(--durazno) 62%, var(--crema));
-      --arena: color-mix(in oklab, var(--durazno) 46%, var(--crema));
-      --arena-fuerte: color-mix(in oklab, var(--durazno) 82%, var(--crema));
-      --etiqueta: color-mix(in oklab, var(--durazno) 58%, var(--papel));
-      --tinta-etiqueta: color-mix(in oklab, var(--barro) 55%, var(--tinta));
-      --verde-suave: color-mix(in oklab, var(--verde) 13%, var(--papel));
-      --verde-hondo: color-mix(in oklab, var(--verde) 84%, black);
-      --sobre-verde: color-mix(in oklab, var(--papel) 84%, var(--verde));
-      --linea-verde: color-mix(in oklab, var(--papel) 24%, var(--verde));
-
-      --titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
-      --texto: "Nunito Sans", system-ui, sans-serif;
-      --t-inicio: clamp(2rem, 1.3rem + 2.1vw, 2.8rem);
-      --t-seccion: clamp(1.75rem, 1.3rem + 1.4vw, 2.3rem);
-      --t-nombre: 1.3rem;
-      --t-chico: .9rem;
-      --t-minimo: .8125rem;
-
-      --ancho: 1080px;
-      --margen: 1.25rem;
-      --aire: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-      --hueco: 1.5rem;
-      --r-pieza: 10px;
-      --r-boton: 7px;
-      --alto-boton: 2rem;
-      --r-tarjeta: 16px;
-      --r-pildora: 99px;
-      --borde: 1px solid var(--linea);
-      --sombra: 0 1px 2px color-mix(in oklab, var(--barro) 8%, transparent), 0 14px 26px -18px color-mix(in oklab, var(--tinta) 34%, transparent);
-      --mancha-a: 58% 42% 47% 53% / 48% 56% 44% 52%;
-      --mancha-b: 43% 57% 62% 38% / 57% 42% 58% 43%;
-    }
-
-    @layer base {
-      *, ::before, ::after { box-sizing: border-box }
-      html { scroll-behavior: smooth; scroll-padding-top: 6.5rem }
-      body { margin: 0; background: var(--crema); color: var(--tinta); font: 1rem/1.6 var(--texto) }
-      h1, h2, h3, p, ul { margin: 0; padding: 0 }
-      h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.018em; line-height: 1.17; text-wrap: balance }
-      h2 { font-size: var(--t-seccion) }
-      p { text-wrap: pretty }
-      ul { list-style: none }
-      img { display: block; max-width: 100% }
-      a { color: inherit; text-underline-offset: .2em }
-      .bi { line-height: 1 }
-      :focus-visible { outline: 3px solid var(--barro); outline-offset: 3px }
-      [tabindex="-1"]:focus { outline: none }
-    }
-
-    @layer estructura {
-      .ancho { inline-size: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto }
-
-      .lienzo {
-        position: relative;
-        isolation: isolate;
-        display: flow-root;
-        overflow: clip;
-        background: var(--crema);
-
-        /* Manchas del fondo, como acuarela */
-        &::before, &::after { content: ""; position: absolute; z-index: -1; background: var(--arena); opacity: .7 }
-        &::before { inset: -15rem -17rem auto auto; inline-size: 31rem; aspect-ratio: 1.1; border-radius: var(--mancha-a) }
-        &::after { inset: auto auto 3rem -15rem; inline-size: 34rem; aspect-ratio: .95; border-radius: var(--mancha-b) }
-      }
-
-      main > section { padding-block-end: var(--aire) }
-
-      .inicio {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-        align-items: center;
-        gap: 1.5rem;
-        padding-block-start: 2.5rem;
-      }
-
-      .cabeza { margin-block-end: 2rem; text-align: center }
-
-      .tarjetas {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--hueco);
-      }
-
-      .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--hueco); align-items: start }
-      .preguntas > div { display: grid; gap: .75rem }
-      .preguntas h3 { font-size: 1.1rem; line-height: 1.3 }
-
-      @media (max-width: 1060px) {
-        .tarjetas { grid-template-columns: minmax(0, 30rem); justify-content: center }
-        .preguntas { grid-template-columns: minmax(0, 1fr) }
-      }
-      @media (max-width: 820px) {
-        .inicio { grid-template-columns: minmax(0, 1fr); padding-block-start: 2.5rem }
-      }
-    }
-
-    @layer piezas {
-      /* Cabecera */
-      .barra {
-        position: sticky;
-        z-index: 5;
-        inset-block-start: .75rem;
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        gap: 1rem;
-        margin-block-start: .75rem;
-        padding: .5rem .75rem;
-        border: var(--borde);
-        border-radius: var(--r-tarjeta);
-        background: var(--papel);
-        box-shadow: var(--sombra);
-
-        .yo { display: flex; align-items: center; gap: .7rem; justify-self: start; font-weight: 700; font-size: 1.1rem; text-decoration: none }
-        .yo img { inline-size: 42px; block-size: 42px; border-radius: 50% }
-        .boton { justify-self: end }
-
-        nav { display: flex; gap: clamp(.9rem, 2.2vw, 1.75rem); scroll-target-group: auto; font-size: var(--t-chico) }
-        nav a { padding-block: .5rem; border-block-end: 2px solid transparent; text-decoration: none }
-        nav a:hover { color: var(--verde) }
-        nav a:is(:target-current, .actual) { border-color: currentColor; color: var(--verde); font-weight: 700 }
-
-        @media (max-width: 760px) {
-          position: static;
-          grid-template-columns: 1fr auto;
-          gap: .25rem .75rem;
-
-          nav { grid-area: 2 / 1 / auto / -1; justify-content: space-between; gap: .5rem; border-block-start: var(--borde); font-size: clamp(.78rem, .45rem + 1.5vw, var(--t-chico)) }
-        }
-      }
-
-      .boton {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: .5rem;
-        min-block-size: 2.75rem;
-        padding: .4rem 1.1rem;
-        border: 1px solid var(--arena-fuerte);
-        border-radius: var(--r-pildora);
-        background: var(--papel);
-        font-weight: 600;
-        font-size: var(--t-chico);
-        line-height: 1.25;
-        text-decoration: none;
-
-        &:hover { border-color: var(--verde); color: var(--verde) }
-        &.lleno { border-color: var(--verde); background: var(--verde); color: var(--papel) }
-        &.lleno:hover { border-color: var(--verde-hondo); background: var(--verde-hondo) }
-      }
-
-      /* Inicio */
-      h1 {
-        font-size: var(--t-inicio);
-
-        .v { color: var(--verde) }
-        .b { color: var(--barro) }
-      }
-
-      .redes {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .6rem;
-        margin-block-start: 1.6rem;
-
-        .bi { font-size: 1.1rem }
-      }
-
-      /* La imagen trae el mismo crema del fondo: solo se funden sus bordes */
-      .ilustracion {
-        --fundido: transparent, black 6%, black 94%, transparent;
-        inline-size: 100%;
-        block-size: auto;
-        mask: linear-gradient(to right, var(--fundido)) intersect, linear-gradient(var(--fundido));
-      }
-
-      /* Semilla */
-      .rotulo { margin-block-end: .35rem; color: var(--barro); font-weight: 600 }
-
-      .iniciativa {
-        position: relative;
-        isolation: isolate;
-        overflow: clip;
-        display: grid;
-        justify-items: center;
-        gap: .9rem;
-        padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
-        border: 1px solid var(--arena-fuerte);
-        border-radius: var(--r-tarjeta);
-        background: var(--arena);
-        box-shadow: var(--sombra);
-        text-align: center;
-
-        &::before, &::after { content: ""; position: absolute; z-index: -1; inline-size: 21rem; aspect-ratio: 1.2; background: var(--arena-fuerte) }
-        &::before { inset: -9rem -6rem auto auto; border-radius: var(--mancha-b) }
-        &::after { inset: auto auto -10rem -6rem; border-radius: var(--mancha-a) }
-
-        p { max-inline-size: 56ch; color: var(--gris) }
-        .boton { margin-block-start: .5rem }
-      }
-
-      .etiquetas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .4rem;
-        align-content: start;
-        font-size: var(--t-minimo);
-
-        &[hidden] { display: none }
-        a, span { display: block; padding: .15rem .65rem; border-radius: 6px; background: var(--etiqueta); color: var(--tinta-etiqueta); text-decoration: none }
-        a:hover { background: var(--arena-fuerte); text-decoration: underline }
-      }
-      /* En los programas, un 20 % más pequeñas */
-      [data-repo] .etiquetas {
-        gap: .32rem;
-        font-size: calc(var(--t-minimo) * .8);
-
-        a { padding: .12rem .52rem; border-radius: 5px }
-      }
-      .iniciativa .etiquetas { justify-content: center }
-      .iniciativa .etiquetas span { background: var(--arena-fuerte) }
-
-      /* Programas: cada fila de las tarjetas se alinea con la de al lado */
-      .tarjeta {
-        grid-row: span 5;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto auto 1fr auto;
-        grid-template-rows: subgrid;
-        gap: .9rem;
-        padding: .6rem .6rem 1.25rem;
-        border: var(--borde);
-        border-radius: var(--r-tarjeta);
-        background: var(--papel);
-        box-shadow: var(--sombra);
-
-        > :not(.muestra) { margin-inline: .65rem }
-        > p { color: var(--gris); font-size: .95rem }
-      }
-
-      .muestra {
-        overflow: clip;
-        min-block-size: 0;
-        aspect-ratio: 1.9;
-        padding: 1.1rem 1.1rem 0;
-        border-radius: var(--r-pieza);
-        background: var(--fondo);
-
-        img { inline-size: 100%; block-size: auto; border-radius: 6px 6px 0 0; box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--tinta) 45%, transparent) }
-      }
-
-      .nombre {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        column-gap: .75rem;
-
-        h3 { font-size: var(--t-nombre); letter-spacing: -.01em; line-height: 1.3 }
-        time { color: var(--gris); font-size: var(--t-minimo) }
-      }
-
-      .version { padding: .1rem .65rem; border-radius: var(--r-pildora); background: var(--verde-suave); color: var(--verde); font-weight: 700; font-size: var(--t-minimo); text-decoration: none }
-      .version:hover { text-decoration: underline }
-
-      /* Una sola fila: texto, un botón por plataforma y los detalles al final */
-      .acciones {
-        display: flex;
-        align-items: center;
-        gap: .5rem;
-        font-size: var(--t-minimo);
-
-        @media (max-width: 340px) { flex-wrap: wrap }
-
-        span { color: var(--gris); font-weight: 600; line-height: 1.15 }
-        ul { display: flex; gap: .3rem }
-        .boton { min-block-size: var(--alto-boton); margin-inline-start: auto; padding: 0 .6rem; border-color: var(--verde); border-radius: var(--r-boton); color: var(--verde); font-size: inherit; white-space: nowrap }
-        .boton:hover { background: var(--verde); color: var(--papel) }
-      }
-
-      /* Botón plano del color del texto; al pasar, toma el color de la plataforma */
-      .descarga {
-        display: grid;
-        place-items: center;
-        inline-size: var(--alto-boton);
-        block-size: var(--alto-boton);
-        border-radius: var(--r-boton);
-        background: color-mix(in oklab, var(--gris) 12%, var(--papel));
-        color: var(--gris);
-        font-size: 1.1rem;
-        text-decoration: none;
-        transition: background-color .15s, color .15s;
-
-        .bi { display: grid }
-        &:is(:hover, :focus-visible, :active) { background: var(--marca); color: white }
-        &:active { background: color-mix(in oklab, var(--marca) 85%, black) }
-      }
-
-      /* Preguntas */
-      details { border: var(--borde); border-radius: var(--r-pieza); background: var(--papel) }
-      summary {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: .85rem 1.1rem;
-        border-radius: var(--r-pieza);
-        cursor: pointer;
-        list-style: none;
-
-        &::-webkit-details-marker { display: none }
-        &:hover { color: var(--verde) }
-        .bi { flex: none; transition: rotate .2s }
-      }
-      [open] summary .bi { rotate: 45deg }
-      details p { padding: 0 1.1rem 1.1rem; color: var(--gris) }
-
-      /* Pie */
-      footer {
-        background: var(--verde);
-        color: var(--papel);
-
-        .columnas { display: grid; grid-template-columns: 1.7fr repeat(3, auto); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); padding-block: 3rem 2.5rem }
-        .marca img { filter: brightness(0) invert(1) }
-        .marca a { display: inline-block; margin-block-start: .6rem }
-        h2 { font: 700 1rem/1.5 var(--texto); letter-spacing: 0 }
-        ul { margin-block-start: .4rem }
-        li a { display: inline-block; padding-block: .25rem; color: var(--sobre-verde); font-size: var(--t-chico); text-decoration: none }
-        li a:hover { color: var(--papel); text-decoration: underline }
-        :focus-visible { outline-color: var(--papel) }
-
-        .cierre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-block: 1.1rem 1.6rem; border-block-start: 1px solid var(--linea-verde); color: var(--sobre-verde); font-size: var(--t-minimo) }
-
-        @media (max-width: 820px) {
-          .columnas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-          .marca { grid-column: 1 / -1 }
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto }
-        summary .bi, .descarga { transition: none }
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="recursos/estilo.css">
 </head>
 
 <body>
   <div class="lienzo">
+    <!-- cabecera -->
     <header class="barra ancho">
       <a class="yo" href="#inicio"><img src="recursos/lucho.webp" alt="Foto de Lucho" width="42" height="42">Lucho</a>
       <nav aria-label="Secciones">
         <a href="#inicio">Inicio</a>
         <a href="#semilla">Mi iniciativa</a>
-        <a href="#programas">Mis herramientas</a>
+        <a href="herramientas/" data-bloque="programas">Mis herramientas</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
       <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </header>
+    <!-- /cabecera -->
 
     <main class="ancho">
       <section class="inicio" id="inicio" tabindex="-1">
@@ -433,7 +67,7 @@
         </div>
         <div class="tarjetas">
           <article class="tarjeta" id="toolboxrightnow" data-repo="ToolboxRightNow">
-            <div class="muestra" style="--fondo:#c9dcea"><img src="recursos/toolbox_claro.webp" alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400" height="788"></div>
+            <div class="muestra"><img src="recursos/toolbox_claro.webp" alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400" height="788"></div>
             <div class="nombre">
               <h3>ToolboxRightNow</h3>
               <a class="version" href="https://github.com/semilla-in/ToolboxRightNow/releases/latest" aria-label="Versión 1.2 de ToolboxRightNow">v1.2</a>
@@ -451,11 +85,11 @@
               <ul aria-label="Descargas de ToolboxRightNow">
                 <li><a class="descarga" style="--marca:var(--windows)" href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe" title="Descargar para Windows" aria-label="Descargar ToolboxRightNow para Windows"><i class="bi bi-windows" aria-hidden="true"></i></a></li>
               </ul>
-              <a class="boton" href="https://github.com/semilla-in/ToolboxRightNow" aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
+              <a class="boton" href="herramientas/toolboxrightnow/" aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
             </div>
           </article>
           <article class="tarjeta" id="flatphpmyadmin" data-repo="FlatPhpMyAdmin">
-            <div class="muestra" style="--fondo:#dcdbe0"><img src="recursos/flat_oscuro.webp" alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788"></div>
+            <div class="muestra"><img src="recursos/flat_oscuro.webp" alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788"></div>
             <div class="nombre">
               <h3>FlatPhpMyAdmin</h3>
               <a class="version" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest" aria-label="Versión 1.0.0 de FlatPhpMyAdmin">v1.0.0</a>
@@ -478,17 +112,17 @@
                 <li><a class="descarga" style="--marca:var(--edge)" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip" title="Descargar para Edge" aria-label="Descargar FlatPhpMyAdmin para Edge"><i class="bi bi-browser-edge" aria-hidden="true"></i></a></li>
                 <li><a class="descarga" style="--marca:var(--firefox)" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-firefox.zip" title="Descargar para Firefox" aria-label="Descargar FlatPhpMyAdmin para Firefox"><i class="bi bi-browser-firefox" aria-hidden="true"></i></a></li>
               </ul>
-              <a class="boton" href="https://github.com/semilla-in/FlatPhpMyAdmin" aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
+              <a class="boton" href="herramientas/flatphpmyadmin/" aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
             </div>
           </article>
           <article class="tarjeta" id="quickleader" data-repo="QuickLeader">
-            <div class="muestra" style="--fondo:#cfe3de"><img src="recursos/quickleader_claro.webp" alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha" width="1400" height="788"></div>
+            <div class="muestra"><img src="recursos/quickleader_claro.webp" alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de elementos a la derecha" width="1920" height="1020"></div>
             <div class="nombre">
               <h3>QuickLeader</h3>
-              <a class="version" href="https://github.com/semilla-in/QuickLeader/releases/latest" aria-label="Versión 0.9.0 de QuickLeader">v0.9.0</a>
+              <a class="version" href="https://github.com/semilla-in/QuickLeader/releases/latest" aria-label="Versión 0.10.0 de QuickLeader">v0.10.0</a>
               <time datetime="2026-12-31">31 de diciembre de 2026</time>
             </div>
-            <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota y copia el resultado.</p>
+            <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota y copia el resultado, preséntalo o expórtalo a PDF.</p>
             <ul class="etiquetas" aria-label="Etiquetas">
               <li><a href="https://github.com/topics/annotation">annotation</a></li>
               <li><a href="https://github.com/topics/ia-feedback">ia-feedback</a></li>
@@ -501,10 +135,11 @@
               <ul aria-label="Descargas de QuickLeader">
                 <li><a class="descarga" style="--marca:var(--windows)" href="https://github.com/semilla-in/QuickLeader/releases/latest/download/QuickLeader.zip" title="Descargar para Windows" aria-label="Descargar QuickLeader para Windows"><i class="bi bi-windows" aria-hidden="true"></i></a></li>
               </ul>
-              <a class="boton" href="https://github.com/semilla-in/QuickLeader" aria-label="Ver detalles de QuickLeader">Ver detalles</a>
+              <a class="boton" href="herramientas/quickleader/" aria-label="Ver detalles de QuickLeader">Ver detalles</a>
             </div>
           </article>
         </div>
+        <p class="ver-todas"><a class="boton lleno" href="herramientas/">Ver todas las herramientas</a></p>
       </section>
 
       <section id="preguntas" tabindex="-1" aria-labelledby="t-preguntas">
@@ -566,11 +201,11 @@
             </details>
             <details>
               <summary>¿El dictado necesita internet?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>No. Tu voz se convierte en texto en tu propio equipo. El dictado no agrega signos de puntuación.</p>
+              <p>No. Tu voz se convierte en texto en tu propio equipo. El español viene incluido; inglés, chino, hindi y francés se descargan una sola vez, si los pides. El dictado no agrega signos de puntuación.</p>
             </details>
             <details>
               <summary>¿Puedo seguir editando una imagen después?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-              <p>Sí. Guárdala como proyecto y conservas sus etiquetas, notas, textos y marcas. En la pestaña Capas puedes cambiar su orden o eliminarlos.</p>
+              <p>Sí. Guárdala como proyecto y conservas sus páginas, etiquetas, notas, textos y marcas. En Elementos puedes cambiar su orden o eliminarlos.</p>
             </details>
           </div>
         </div>
@@ -578,65 +213,21 @@
     </main>
   </div>
 
+  <!-- pie -->
   <footer>
     <div class="ancho">
       <div class="columnas">
         <div class="marca"><img src="recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
-        <div><h2>Secciones</h2><ul><li><a href="#semilla">Mi iniciativa</a></li><li><a href="#programas">Mis herramientas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
-        <div><h2>Programas</h2><ul><li><a href="https://github.com/semilla-in/ToolboxRightNow">ToolboxRightNow</a></li><li><a href="https://github.com/semilla-in/FlatPhpMyAdmin">FlatPhpMyAdmin</a></li><li><a href="https://github.com/semilla-in/QuickLeader">QuickLeader</a></li></ul></div>
+        <div><h2>Secciones</h2><ul><li><a href="#semilla">Mi iniciativa</a></li><li><a href="herramientas/">Mis herramientas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+        <div><h2>Programas</h2><ul><li><a href="herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="herramientas/quickleader/">QuickLeader</a></li></ul></div>
         <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
       </div>
       <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge y Firefox son marcas de sus propietarios.</span></div>
     </div>
   </footer>
+  <!-- /pie -->
 
-  <script type="module">
-    // Marca en el menú la sección visible
-    const enlaces = document.querySelectorAll('.barra nav a');
-    const marcar = actual => enlaces.forEach(a => a === actual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    if (CSS.supports('scroll-target-group: auto')) {
-      const leerActual = () => marcar(document.querySelector('.barra nav a:target-current'));
-      leerActual();
-      document.addEventListener('scrollend', () => requestAnimationFrame(() => requestAnimationFrame(leerActual)));
-    } else {
-      const vigia = new IntersectionObserver(vistas => vistas.filter(v => v.isIntersecting).forEach(({ target }) => {
-        const actual = document.querySelector(`.barra nav a[href="#${target.id}"]`);
-        enlaces.forEach(a => a.classList.toggle('actual', a === actual));
-        marcar(actual);
-      }), { rootMargin: '-50% 0px' });
-      document.querySelectorAll('main > section').forEach(s => vigia.observe(s));
-    }
-
-    // La versión, la fecha y las etiquetas se leen de GitHub. Si no responde, quedan las escritas arriba.
-    const leer = async ruta => {
-      const r = await fetch(`https://api.github.com/repos/semilla-in/${ruta}`);
-      if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
-      return r.json();
-    };
-    const fecha = (dia, idioma, forma) => new Intl.DateTimeFormat(idioma, { timeZone: 'America/Bogota', ...forma }).format(dia);
-
-    for (const programa of document.querySelectorAll('[data-repo]')) {
-      const { repo } = programa.dataset;
-      leer(`${repo}/releases/latest`).then(({ tag_name, published_at }) => {
-        const dia = new Date(published_at), tiempo = programa.querySelector('time'), version = programa.querySelector('.version'), numero = tag_name.replace(/^v/, '');
-        version.textContent = `v${numero}`;
-        version.ariaLabel = `Versión ${numero} de ${repo}`;
-        tiempo.dateTime = fecha(dia, 'en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
-        tiempo.textContent = fecha(dia, 'es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
-      }).catch(() => {});
-      leer(repo).then(({ topics }) => {
-        const lista = programa.querySelector('.etiquetas');
-        lista.hidden = !topics.length;
-        lista.replaceChildren(...topics.map(nombre => {
-          const li = document.createElement('li'), a = document.createElement('a');
-          a.href = `https://github.com/topics/${encodeURIComponent(nombre)}`;
-          a.textContent = nombre;
-          li.append(a);
-          return li;
-        }));
-      }).catch(() => {});
-    }
-  </script>
+  <script type="module" src="recursos/sitio.js"></script>
 </body>
 
 </html>
