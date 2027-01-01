@@ -124,8 +124,9 @@
         gap: var(--hueco);
       }
 
-      .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem var(--hueco); align-items: start }
+      .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--hueco); align-items: start }
       .preguntas > div { display: grid; gap: .75rem }
+      .preguntas h3 { font-size: 1.1rem; line-height: 1.3 }
 
       @media (max-width: 1060px) {
         .tarjetas { grid-template-columns: minmax(0, 30rem); justify-content: center }
@@ -192,29 +193,12 @@
       }
 
       /* Inicio */
-      .lema {
-        display: inline-flex;
-        align-items: center;
-        gap: .55rem;
-        margin-block-end: 1.1rem;
-        padding: .3rem .95rem .3rem .75rem;
-        border: var(--borde);
-        border-radius: var(--r-pildora);
-        background: var(--papel);
-        color: var(--gris);
-        font-size: var(--t-chico);
-
-        .bi { color: var(--verde) }
-      }
-
       h1 {
         font-size: var(--t-inicio);
 
         .v { color: var(--verde) }
         .b { color: var(--barro) }
       }
-
-      .bajada { max-inline-size: 44ch; margin-block-start: 1.1rem; color: var(--gris); font-size: 1.1rem }
 
       .redes {
         display: flex;
@@ -419,9 +403,7 @@
     <main class="ancho">
       <section class="inicio" id="inicio" tabindex="-1">
         <div>
-          <p class="lema"><i class="bi bi-book" aria-hidden="true"></i>Una vida dedicada a la educación y la tecnología</p>
           <h1>Construyo una iniciativa en pro de la <span class="v">educación</span> desde un enfoque humanista, apoyada en la <span class="b">tecnología</span>, el <span class="b">arte</span> y el <span class="b">diseño</span>.</h1>
-          <p class="bajada">Planto ideas desde la educación y la tecnología para apoyar un mundo mejor.</p>
           <ul class="redes" aria-label="Mis redes">
             <li><a class="boton" href="https://x.com/semillain"><i class="bi bi-twitter-x" aria-hidden="true"></i>X</a></li>
             <li><a class="boton" href="https://www.youtube.com/@Semilla-in"><i class="bi bi-youtube" aria-hidden="true"></i>YouTube</a></li>
@@ -429,7 +411,7 @@
             <li><a class="boton" href="https://substack.com/@luiscorreal"><i class="bi bi-substack" aria-hidden="true"></i>Substack</a></li>
           </ul>
         </div>
-        <img class="ilustracion" src="recursos/semilla_background.webp" width="1152" height="864"
+        <img class="ilustracion" src="recursos/semilla_background.webp?v=2" width="1152" height="864"
           alt="Una mano sostiene una planta que nace y otra deja caer una semilla. Alrededor hay personas que dibujan, programan, leen y aprenden en grupo">
       </section>
 
@@ -503,7 +485,7 @@
             <div class="muestra" style="--fondo:#cfe3de"><img src="recursos/quickleader_claro.webp" alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha" width="1400" height="788"></div>
             <div class="nombre">
               <h3>QuickLeader</h3>
-              <a class="version" href="https://github.com/semilla-in/QuickLeader/releases/latest" aria-label="Versión 0.8.0 de QuickLeader">v0.8.0</a>
+              <a class="version" href="https://github.com/semilla-in/QuickLeader/releases/latest" aria-label="Versión 0.9.0 de QuickLeader">v0.9.0</a>
               <time datetime="2026-12-31">31 de diciembre de 2026</time>
             </div>
             <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota y copia el resultado.</p>
@@ -532,13 +514,64 @@
         </div>
         <div class="preguntas">
           <div>
-            <details> <summary>¿Tengo que instalar ToolboxRightNow?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>No. Guarda el archivo en una carpeta fija y ábrelo. Se ha probado en Windows 11 y requiere .NET Framework 4.5 o posterior.</p> </details>
-            <details> <summary>¿Por qué Windows puede mostrar una advertencia al abrirlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Porque el programa no tiene firma digital. La advertencia puede aparecer la primera vez que lo abres.</p> </details>
-            <details> <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar. ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de los sitios web que agregas.</p> </details>
+            <h3>Todos los programas</h3>
+            <details>
+              <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar. ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de los sitios web que agregas.</p>
+            </details>
+            <details>
+              <summary>¿Por qué Windows puede mostrar una advertencia?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Porque ToolboxRightNow y QuickLeader no tienen firma digital. La advertencia puede aparecer la primera vez que los abres.</p>
+            </details>
+            <details>
+              <summary>¿Cómo los actualizo sin perder lo mío?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Cierra el programa y reemplaza el archivo o la carpeta por la versión nueva. En Chrome y Edge, pulsa además recargar en la página de extensiones. Tus preferencias se conservan.</p>
+            </details>
           </div>
           <div>
-            <details> <summary>¿Puedo volver al phpMyAdmin original?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Sí. Un interruptor lo devuelve al instante. FlatPhpMyAdmin solo cambia cómo se ve en tu navegador, y solo en los sitios donde la actives.</p> </details>
-            <details> <summary>¿FlatPhpMyAdmin se queda instalada en Firefox?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En Chrome y Edge sí permanece.</p> </details>
+            <h3>ToolboxRightNow</h3>
+            <details>
+              <summary>¿Tengo que instalarlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>No. Guarda el archivo en una carpeta fija y ábrelo. Se ha probado en Windows 11 y requiere .NET Framework 4.5 o posterior.</p>
+            </details>
+            <details>
+              <summary>¿Puedo abrir todo lo de un proyecto a la vez?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Sí. Un espacio de trabajo reúne sus carpetas, archivos, programas y sitios web, y los abre con un clic.</p>
+            </details>
+            <details>
+              <summary>¿Puedo pasar mi barra a otro equipo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Sí. Exporta tu configuración en un solo archivo e impórtala en el otro equipo.</p>
+            </details>
+          </div>
+          <div>
+            <h3>FlatPhpMyAdmin</h3>
+            <details>
+              <summary>¿Puedo volver al phpMyAdmin original?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Sí. Un interruptor lo devuelve al instante. La extensión solo cambia cómo se ve en tu navegador, y solo en los sitios donde la actives.</p>
+            </details>
+            <details>
+              <summary>¿Se queda instalada en Firefox?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En Chrome y Edge sí permanece.</p>
+            </details>
+            <details>
+              <summary>¿Con qué versiones funciona?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Requiere Chrome o Edge 123, o Firefox 128, o posteriores. Se ha probado con phpMyAdmin 5.2.1 y su tema predeterminado; con otras versiones o temas puede verse distinto.</p>
+            </details>
+          </div>
+          <div>
+            <h3>QuickLeader</h3>
+            <details>
+              <summary>¿Qué necesito para usarlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Windows de 64 bits con .NET Framework 4.8, que Windows 11 ya incluye. Extrae la carpeta y abre el programa; no hay que instalarlo.</p>
+            </details>
+            <details>
+              <summary>¿El dictado necesita internet?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>No. Tu voz se convierte en texto en tu propio equipo. El dictado no agrega signos de puntuación.</p>
+            </details>
+            <details>
+              <summary>¿Puedo seguir editando una imagen después?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
+              <p>Sí. Guárdala como proyecto y conservas sus etiquetas, notas, textos y marcas. En la pestaña Capas puedes cambiar su orden o eliminarlos.</p>
+            </details>
           </div>
         </div>
       </section>
