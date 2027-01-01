@@ -14,731 +14,450 @@
   <meta property="og:image" content="https://luiscorreal.github.io/recursos/compartir.png">
   <link rel="canonical" href="https://luiscorreal.github.io/">
   <link rel="icon" href="favicon.ico">
-  <link rel="preload" href="recursos/nunitosans-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="recursos/sourceserif4-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="recursos/bootstrap-icons/bootstrap-icons.min.css">
   <style>
-    @font-face {
-      font-family: "Nunito Sans";
-      font-weight: 400;
-      font-display: swap;
-      src: url(recursos/nunitosans-regular.woff) format("woff")
-    }
+    @layer base, estructura, piezas;
 
-    @font-face {
-      font-family: "Nunito Sans";
-      font-weight: 700;
-      font-display: swap;
-      src: url(recursos/nunitosans-bold.woff) format("woff")
-    }
+    @font-face { font-family: "Nunito Sans"; font-weight: 400; font-display: swap; src: url(recursos/nunitosans-regular.woff) format("woff") }
+    @font-face { font-family: "Nunito Sans"; font-weight: 600; font-display: swap; src: url(recursos/nunitosans-semibold.woff) format("woff") }
+    @font-face { font-family: "Nunito Sans"; font-weight: 700; font-display: swap; src: url(recursos/nunitosans-bold.woff) format("woff") }
 
-    @font-face {
-      font-family: "Nunito Sans";
-      font-weight: 600;
-      font-display: swap;
-      src: url(recursos/nunitosans-semibold.woff) format("woff")
-    }
+    @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(recursos/sourceserif4-semibold.woff2) format("woff2") }
 
     :root {
-      --tinta: #0b0b0c;
-      --gris: #5f6063;
-      --linea: #e8e8ea;
-      --blanco: #fff;
-      --franja: #edf1f5;
-      --azul-dato: #33475c;
-      --linea-franja: color-mix(in oklab, var(--azul-dato) 12%, var(--franja));
-      --etiqueta: var(--linea-franja);
-      --etiqueta-activa: color-mix(in oklab, var(--azul-dato) 22%, var(--franja));
-      --nubes: linear-gradient(#fff0 82%, var(--blanco)), url(recursos/nubes.webp) center/cover var(--blanco);
-      --ancho-programas: 1028px;
-      --margen-lateral: 1.25rem;
-      --aire-franja: clamp(3rem, 6vw, 5rem);
-      --aire-semilla: clamp(2.5rem, 6vw, 5rem);
-      --aire-programas: clamp(3rem, 6vw, 4.75rem)
+      color-scheme: light;
+      /* Colores base: los demás se derivan de estos */
+      --crema: #faf8f4;
+      --papel: #fffefb;
+      --durazno: #f4dfc8;
+      --verde: #265f5c;
+      --barro: #a14a2f;
+      --tinta: #1c211f;
+      /* El color de cada plataforma, con contraste suficiente para el icono blanco */
+      --windows: #0078d4;
+      --chrome: #4285f4;
+      --edge: #0b7f96;
+      --firefox: #e66000;
+
+      --gris: color-mix(in oklab, var(--tinta) 74%, var(--crema));
+      --linea: color-mix(in oklab, var(--durazno) 62%, var(--crema));
+      --arena: color-mix(in oklab, var(--durazno) 46%, var(--crema));
+      --arena-fuerte: color-mix(in oklab, var(--durazno) 82%, var(--crema));
+      --etiqueta: color-mix(in oklab, var(--durazno) 58%, var(--papel));
+      --tinta-etiqueta: color-mix(in oklab, var(--barro) 55%, var(--tinta));
+      --verde-suave: color-mix(in oklab, var(--verde) 13%, var(--papel));
+      --verde-hondo: color-mix(in oklab, var(--verde) 84%, black);
+      --sobre-verde: color-mix(in oklab, var(--papel) 84%, var(--verde));
+      --linea-verde: color-mix(in oklab, var(--papel) 24%, var(--verde));
+
+      --titulo: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --texto: "Nunito Sans", system-ui, sans-serif;
+      --t-inicio: clamp(2rem, 1.3rem + 2.1vw, 2.8rem);
+      --t-seccion: clamp(1.75rem, 1.3rem + 1.4vw, 2.3rem);
+      --t-nombre: 1.3rem;
+      --t-chico: .9rem;
+      --t-minimo: .8125rem;
+
+      --ancho: 1080px;
+      --margen: 1.25rem;
+      --aire: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+      --hueco: 1.5rem;
+      --r-pieza: 10px;
+      --r-boton: 7px;
+      --alto-boton: 2rem;
+      --r-tarjeta: 16px;
+      --r-pildora: 99px;
+      --borde: 1px solid var(--linea);
+      --sombra: 0 1px 2px color-mix(in oklab, var(--barro) 8%, transparent), 0 14px 26px -18px color-mix(in oklab, var(--tinta) 34%, transparent);
+      --mancha-a: 58% 42% 47% 53% / 48% 56% 44% 52%;
+      --mancha-b: 43% 57% 62% 38% / 57% 42% 58% 43%;
     }
 
-    * {
-      box-sizing: border-box
+    @layer base {
+      *, ::before, ::after { box-sizing: border-box }
+      html { scroll-behavior: smooth; scroll-padding-top: 6.5rem }
+      body { margin: 0; background: var(--crema); color: var(--tinta); font: 1rem/1.6 var(--texto) }
+      h1, h2, h3, p, ul { margin: 0; padding: 0 }
+      h1, h2 { font-family: var(--titulo); font-weight: 600; letter-spacing: -.018em; line-height: 1.17; text-wrap: balance }
+      h2 { font-size: var(--t-seccion) }
+      p { text-wrap: pretty }
+      ul { list-style: none }
+      img { display: block; max-width: 100% }
+      a { color: inherit; text-underline-offset: .2em }
+      .bi { line-height: 1 }
+      :focus-visible { outline: 3px solid var(--barro); outline-offset: 3px }
+      [tabindex="-1"]:focus { outline: none }
     }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 6.5rem
-    }
+    @layer estructura {
+      .ancho { inline-size: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto }
 
-    body {
-      margin: 0;
-      background: #fff;
-      color: var(--tinta);
-      font: 1.0625rem/1.6 "Nunito Sans", system-ui, sans-serif
-    }
+      .lienzo {
+        position: relative;
+        isolation: isolate;
+        display: flow-root;
+        overflow: clip;
+        background: var(--crema);
 
-    h1,
-    h2,
-    h3,
-    p,
-    ul {
-      margin: 0;
-      padding: 0
-    }
+        /* Manchas del fondo, como acuarela */
+        &::before, &::after { content: ""; position: absolute; z-index: -1; background: var(--arena); opacity: .7 }
+        &::before { inset: -15rem -17rem auto auto; inline-size: 31rem; aspect-ratio: 1.1; border-radius: var(--mancha-a) }
+        &::after { inset: auto auto 3rem -15rem; inline-size: 34rem; aspect-ratio: .95; border-radius: var(--mancha-b) }
+      }
 
-    h1,
-    h2 {
-      font-weight: 400;
-      letter-spacing: -.035em;
-      line-height: 1.15;
-      text-align: center;
-      text-wrap: balance
-    }
+      main > section { padding-block-end: var(--aire) }
 
-    h1 {
-      max-width: 15.5em;
-      margin-inline: auto;
-      font-size: clamp(2.25rem, 5.6vw, 4.25rem);
-      font-weight: 600;
-      letter-spacing: -.05em;
-      line-height: 1.08
-    }
+      .inicio {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+        align-items: center;
+        gap: 1.5rem;
+        padding-block-start: 2.5rem;
+      }
 
-    h1 span {
-      display: block;
-      color: #85868b
-    }
+      .cabeza { margin-block-end: 2rem; text-align: center }
 
-    h2 {
-      font-size: clamp(1.9rem, 4vw, 2.75rem)
-    }
+      .tarjetas {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--hueco);
+      }
 
-    a {
-      color: inherit;
-      text-underline-offset: .2em
-    }
+      .preguntas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem var(--hueco); align-items: start }
+      .preguntas > div { display: grid; gap: .75rem }
 
-    :focus-visible {
-      outline: 3px solid #1a6fc4;
-      outline-offset: 3px
-    }
-
-    .ancho {
-      width: min(1100px, 100% - 2.5rem);
-      margin-inline: auto
-    }
-
-    section {
-      padding-block: clamp(3.5rem, 8vw, 6.5rem)
-    }
-
-    .bajada {
-      max-width: 52ch;
-      margin: 1.1rem auto 0;
-      text-align: center;
-      color: var(--gris);
-      text-wrap: balance
-    }
-
-    .pildora {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      min-height: 3rem;
-      padding: .6rem 1.5rem;
-      border-radius: 99px;
-      background: var(--tinta);
-      color: #fff;
-      text-decoration: none;
-      box-shadow: 0 14px 22px -10px #0006;
-      transition: transform .15s
-    }
-
-    .pildora:hover {
-      transform: translateY(-2px)
-    }
-
-    .bi {
-      line-height: 1
-    }
-
-    .redes {
-      list-style: none
-    }
-
-    .redes .bi {
-      font-size: 1.25rem
-    }
-
-    .clara {
-      background: #fff;
-      color: var(--tinta);
-      box-shadow: 0 0 0 1px var(--linea), 0 10px 18px -12px #0003
-    }
-
-    .centro {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      justify-content: center;
-      margin-top: 2.25rem
-    }
-
-    /* Cabecera */
-    .barra {
-      position: sticky;
-      z-index: 5;
-      top: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1.75rem;
-      width: min(760px, 100% - 2rem);
-      margin: 1rem auto 0;
-      padding: .45rem;
-      border-radius: 99px;
-      background: #f1f1f2;
-      box-shadow: 0 10px 24px -18px #0006
-    }
-
-    .yo {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      text-decoration: none
-    }
-
-    .yo img {
-      display: block;
-      width: 52px;
-      height: 52px;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      box-shadow: 0 2px 8px #0003
-    }
-
-    .barra nav {
-      display: flex;
-      gap: 1.5rem;
-      margin-right: auto
-    }
-
-    .barra nav a {
-      padding: .6rem 0;
-      text-decoration: none
-    }
-
-    .barra nav a:hover {
-      text-decoration: underline
-    }
-
-    .barra .pildora {
-      box-shadow: none
-    }
-
-    .inicio {
-      margin-top: -5.5rem;
-      padding-top: clamp(9rem, 16vw, 12rem);
-      padding-bottom: 3.5rem;
-      background: var(--nubes)
-    }
-
-    .trayectoria {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: .5rem .9rem;
-      margin-bottom: 1.1rem;
-      color: var(--gris);
-      text-align: center
-    }
-
-    .trayectoria span {
-      display: flex
-    }
-
-    .trayectoria i {
-      display: grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      background: #0b0b0c;
-      color: #fff;
-      font-size: 1rem
-    }
-
-    .trayectoria i+i {
-      margin-left: -8px
-    }
-
-    .trayectoria i:nth-child(2) {
-      background: #3b3c41
-    }
-
-    .trayectoria i:nth-child(3) {
-      background: #0b7d7b
-    }
-
-    .inicio .bajada {
-      color: #2f3034;
-      font-size: 1.2rem
-    }
-
-    .grande {
-      min-height: 3.75rem;
-      padding-inline: 2rem;
-      font-size: 1.2rem;
-      background: #0b0b0c linear-gradient(#2a2a2c, #000 45%);
-      box-shadow: 0 24px 30px -14px #0007
-    }
-
-    /* Título pequeño y logos que presentan una sección */
-    .presenta {
-      margin-bottom: var(--aire-semilla);
-      padding-inline: var(--margen-lateral);
-
-      h2 {
-        font-size: 1.0625rem;
-        letter-spacing: normal;
-        line-height: 1.6
+      @media (max-width: 1060px) {
+        .tarjetas { grid-template-columns: minmax(0, 30rem); justify-content: center }
+        .preguntas { grid-template-columns: minmax(0, 1fr) }
+      }
+      @media (max-width: 820px) {
+        .inicio { grid-template-columns: minmax(0, 1fr); padding-block-start: 2.5rem }
       }
     }
 
-    .marcas {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 1.25rem 3rem;
-      margin-top: 1.1rem;
-      list-style: none
-    }
-
-    .marcas a {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      min-height: 2.75rem;
-      color: #55565b;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -.02em;
-      text-decoration: none;
-      filter: grayscale(1);
-      transition: filter .2s
-    }
-
-    .marcas a:hover,
-    .marcas a:focus-visible {
-      filter: none
-    }
-
-    .marcas img {
-      display: block
-    }
-
-    .carpeta {
-      display: block;
-      overflow: visible;
-      width: min(340px, 80vw);
-      margin: 0 auto 1.25rem
-    }
-
-    /* Franjas a todo el ancho: nubes y un solo color, alternados. El contenido conserva su ancho */
-    .franja {
-      background: var(--franja)
-    }
-
-    .nubes {
-      background: var(--nubes)
-    }
-
-    #semilla {
-      padding-block: var(--aire-semilla)
-    }
-
-    #preguntas {
-      padding-inline: var(--margen-lateral)
-    }
-
-    /* Programas: los tres en un solo bloque */
-    #programas {
-      padding-block: var(--aire-franja)
-    }
-
-    .programas {
-      display: grid;
-      gap: var(--aire-programas);
-      padding-inline: max(var(--margen-lateral), (100% - var(--ancho-programas)) / 2)
-    }
-
-    .programa {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: clamp(1.5rem, 4vw, 3rem)
-    }
-
-    .programa>div {
-      flex: 1;
-      min-width: 0
-    }
-
-    .programa>img {
-      display: block;
-      flex: none;
-      width: 50.4%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 1px 2px #0002, 0 18px 30px -14px #0004
-    }
-
-    .programa h3 {
-      font-size: 1.7rem;
-      letter-spacing: -.02em;
-      line-height: 1.25
-    }
-
-    .programa p {
-      margin-top: .5rem;
-      color: var(--gris)
-    }
-
-    .programa .version {
-      margin-block: .15rem .5rem;
-      color: var(--azul-dato);
-      font-size: .9rem;
-
-      a {
-        font-weight: 700
-      }
-    }
-
-    .etiquetas:not([hidden]) {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin-top: 1rem;
-      list-style: none;
-
-      a {
-        display: block;
-        padding: .2rem .7rem;
-        border-radius: 99px;
-        background: var(--etiqueta);
-        color: var(--azul-dato);
-        font-size: .85rem;
-        text-decoration: none
-      }
-
-      a:hover {
-        background: var(--etiqueta-activa);
-        text-decoration: underline
-      }
-    }
-
-    .acciones {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .6rem;
-      margin-top: 1.5rem
-    }
-
-    .boton {
-      display: inline-flex;
-      align-items: center;
-      gap: .65rem;
-      min-height: 3.25rem;
-      padding: .4rem 1.1rem .4rem .45rem;
-      border-radius: 99px;
-      background: var(--marca);
-      color: #fff;
-      text-decoration: none;
-      line-height: 1.2
-    }
-
-    .boton:hover {
-      text-decoration: underline
-    }
-
-    .boton span {
-      display: flex;
-      gap: .3rem;
-      padding: 6px;
-      border-radius: 99px;
-      background: #fff
-    }
-
-    .boton img {
-      display: block;
-      width: 26px;
-      height: 26px
-    }
-
-    .boton b,
-    .boton small {
-      display: block
-    }
-
-    .boton small {
-      font-size: .8rem
-    }
-
-    .boton.git {
-      --marca: #fff;
-      color: var(--tinta);
-      box-shadow: 0 0 0 1px var(--linea), 0 10px 18px -12px #0003;
-      padding-inline: 1.25rem
-    }
-
-    /* Semilla */
-    .negro {
-      padding: clamp(3rem, 7vw, 5rem) 1.5rem;
-      border-radius: 20px;
-      background-image:linear-gradient(#0f2f57b3, #1b2838b3),url("recursos/semilla_background.webp");
-      background-color: #1b2838;
-      background-size: cover;
-      background-position: center;
-      color: #fff;
-      text-align: center;
-      overflow: hidden;
-
-      .negro p {
-        max-width: 44ch;
-        margin: 1.5rem auto 0;
-        font-size: 1.2rem;
-        text-wrap: balance
-      }
-
-      .negro p+p {
-        margin-top: 1rem;
-        color: #a9aaae;
-        font-size: 1.0625rem
-      }
-    }
-
-    .placa {
-      display: grid;
-      place-items: center;
-      width: min(270px, 100%);
-      aspect-ratio: 2/1;
-      margin: 2.5rem auto;
-      border-radius: 24px;
-      background: #ffffffe0;
-      box-shadow: 0 0 90px #ffffff3d
-    }
-
-    .placa img {
-      display: block
-    }
-
-    
-
-    /* Preguntas */
-    .preguntas {
-      max-width: 720px;
-      margin: 2.5rem auto 0
-    }
-
-    details {
-      border: 1px solid transparent;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 6px 14px -10px #0003
-    }
-
-    details+details {
-      margin-top: .75rem
-    }
-
-    summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem 1.25rem;
-      border-radius: 12px;
-      cursor: pointer;
-      list-style: none
-    }
-
-    summary::-webkit-details-marker {
-      display: none
-    }
-
-    summary .bi {
-      flex: none;
-      transition: transform .2s
-    }
-
-    [open] summary .bi {
-      transform: rotate(45deg)
-    }
-
-    details p {
-      padding: 0 1.25rem 1.2rem;
-      color: var(--gris);
-      max-width: 62ch
-    }
-
-    footer {
-      background: var(--nubes)
-    }
-
-    .columnas {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
-      gap: 2rem;
-      padding-block: 3rem
-    }
-
-    .columnas p {
-      margin-top: .9rem;
-      max-width: 36ch;
-      color: var(--gris)
-    }
-
-    .columnas h3 {
-      font-size: 1rem
-    }
-
-    .columnas ul {
-      margin-top: .5rem;
-      list-style: none
-    }
-
-    .columnas li a {
-      display: inline-block;
-      padding: .3rem 0;
-      color: var(--gris);
-      text-decoration: none
-    }
-
-    .columnas li a:hover {
-      color: var(--tinta);
-      text-decoration: underline
-    }
-
-    .cierre {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: .5rem 2rem;
-      padding-block: 1.25rem 2rem;
-      border-top: 1px solid var(--linea-franja);
-      color: var(--gris);
-      font-size: .9rem
-    }
-
-    @media (max-width:760px) {
-      .barra nav {
-        display: none
-      }
-
+    @layer piezas {
+      /* Cabecera */
       .barra {
-        justify-content: space-between
+        position: sticky;
+        z-index: 5;
+        inset-block-start: .75rem;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 1rem;
+        margin-block-start: .75rem;
+        padding: .5rem .75rem;
+        border: var(--borde);
+        border-radius: var(--r-tarjeta);
+        background: var(--papel);
+        box-shadow: var(--sombra);
+
+        .yo { display: flex; align-items: center; gap: .7rem; justify-self: start; font-weight: 700; font-size: 1.1rem; text-decoration: none }
+        .yo img { inline-size: 42px; block-size: 42px; border-radius: 50% }
+        .boton { justify-self: end }
+
+        nav { display: flex; gap: clamp(.9rem, 2.2vw, 1.75rem); scroll-target-group: auto; font-size: var(--t-chico) }
+        nav a { padding-block: .5rem; border-block-end: 2px solid transparent; text-decoration: none }
+        nav a:hover { color: var(--verde) }
+        nav a:is(:target-current, .actual) { border-color: currentColor; color: var(--verde); font-weight: 700 }
+
+        @media (max-width: 760px) {
+          position: static;
+          grid-template-columns: 1fr auto;
+          gap: .25rem .75rem;
+
+          nav { grid-area: 2 / 1 / auto / -1; justify-content: space-between; gap: .5rem; border-block-start: var(--borde); font-size: clamp(.78rem, .45rem + 1.5vw, var(--t-chico)) }
+        }
       }
 
-      .programa {
-        flex-direction: column;
-        align-items: stretch
+      .boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        min-block-size: 2.75rem;
+        padding: .4rem 1.1rem;
+        border: 1px solid var(--arena-fuerte);
+        border-radius: var(--r-pildora);
+        background: var(--papel);
+        font-weight: 600;
+        font-size: var(--t-chico);
+        line-height: 1.25;
+        text-decoration: none;
+
+        &:hover { border-color: var(--verde); color: var(--verde) }
+        &.lleno { border-color: var(--verde); background: var(--verde); color: var(--papel) }
+        &.lleno:hover { border-color: var(--verde-hondo); background: var(--verde-hondo) }
       }
 
-      .programa>img {
-        width: 100%
+      /* Inicio */
+      .lema {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        margin-block-end: 1.1rem;
+        padding: .3rem .95rem .3rem .75rem;
+        border: var(--borde);
+        border-radius: var(--r-pildora);
+        background: var(--papel);
+        color: var(--gris);
+        font-size: var(--t-chico);
+
+        .bi { color: var(--verde) }
       }
 
-      .columnas {
-        grid-template-columns: repeat(2, minmax(0, 1fr))
+      h1 {
+        font-size: var(--t-inicio);
+
+        .v { color: var(--verde) }
+        .b { color: var(--barro) }
       }
 
-      .columnas>:first-child {
-        grid-column: 1/-1
-      }
-    }
+      .bajada { max-inline-size: 44ch; margin-block-start: 1.1rem; color: var(--gris); font-size: 1.1rem }
 
-    @media (prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto
+      .redes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin-block-start: 1.6rem;
+
+        .bi { font-size: 1.1rem }
       }
 
-      * {
-        transition: none !important
+      /* La imagen trae el mismo crema del fondo: solo se funden sus bordes */
+      .ilustracion {
+        --fundido: transparent, black 6%, black 94%, transparent;
+        inline-size: 100%;
+        block-size: auto;
+        mask: linear-gradient(to right, var(--fundido)) intersect, linear-gradient(var(--fundido));
+      }
+
+      /* Semilla */
+      .rotulo { margin-block-end: .35rem; color: var(--barro); font-weight: 600 }
+
+      .iniciativa {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
+        display: grid;
+        justify-items: center;
+        gap: .9rem;
+        padding: clamp(2rem, 5vw, 3.25rem) 1.5rem;
+        border: 1px solid var(--arena-fuerte);
+        border-radius: var(--r-tarjeta);
+        background: var(--arena);
+        box-shadow: var(--sombra);
+        text-align: center;
+
+        &::before, &::after { content: ""; position: absolute; z-index: -1; inline-size: 21rem; aspect-ratio: 1.2; background: var(--arena-fuerte) }
+        &::before { inset: -9rem -6rem auto auto; border-radius: var(--mancha-b) }
+        &::after { inset: auto auto -10rem -6rem; border-radius: var(--mancha-a) }
+
+        p { max-inline-size: 56ch; color: var(--gris) }
+        .boton { margin-block-start: .5rem }
+      }
+
+      .etiquetas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .4rem;
+        align-content: start;
+        font-size: var(--t-minimo);
+
+        &[hidden] { display: none }
+        a, span { display: block; padding: .15rem .65rem; border-radius: 6px; background: var(--etiqueta); color: var(--tinta-etiqueta); text-decoration: none }
+        a:hover { background: var(--arena-fuerte); text-decoration: underline }
+      }
+      /* En los programas, un 20 % más pequeñas */
+      [data-repo] .etiquetas {
+        gap: .32rem;
+        font-size: calc(var(--t-minimo) * .8);
+
+        a { padding: .12rem .52rem; border-radius: 5px }
+      }
+      .iniciativa .etiquetas { justify-content: center }
+      .iniciativa .etiquetas span { background: var(--arena-fuerte) }
+
+      /* Programas: cada fila de las tarjetas se alinea con la de al lado */
+      .tarjeta {
+        grid-row: span 5;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto 1fr auto;
+        grid-template-rows: subgrid;
+        gap: .9rem;
+        padding: .6rem .6rem 1.25rem;
+        border: var(--borde);
+        border-radius: var(--r-tarjeta);
+        background: var(--papel);
+        box-shadow: var(--sombra);
+
+        > :not(.muestra) { margin-inline: .65rem }
+        > p { color: var(--gris); font-size: .95rem }
+      }
+
+      .muestra {
+        overflow: clip;
+        min-block-size: 0;
+        aspect-ratio: 1.9;
+        padding: 1.1rem 1.1rem 0;
+        border-radius: var(--r-pieza);
+        background: var(--fondo);
+
+        img { inline-size: 100%; block-size: auto; border-radius: 6px 6px 0 0; box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--tinta) 45%, transparent) }
+      }
+
+      .nombre {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: .75rem;
+
+        h3 { font-size: var(--t-nombre); letter-spacing: -.01em; line-height: 1.3 }
+        time { color: var(--gris); font-size: var(--t-minimo) }
+      }
+
+      .version { padding: .1rem .65rem; border-radius: var(--r-pildora); background: var(--verde-suave); color: var(--verde); font-weight: 700; font-size: var(--t-minimo); text-decoration: none }
+      .version:hover { text-decoration: underline }
+
+      /* Una sola fila: texto, un botón por plataforma y los detalles al final */
+      .acciones {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        font-size: var(--t-minimo);
+
+        @media (max-width: 340px) { flex-wrap: wrap }
+
+        span { color: var(--gris); font-weight: 600; line-height: 1.15 }
+        ul { display: flex; gap: .3rem }
+        .boton { min-block-size: var(--alto-boton); margin-inline-start: auto; padding: 0 .6rem; border-color: var(--verde); border-radius: var(--r-boton); color: var(--verde); font-size: inherit; white-space: nowrap }
+        .boton:hover { background: var(--verde); color: var(--papel) }
+      }
+
+      /* Botón plano del color del texto; al pasar, toma el color de la plataforma */
+      .descarga {
+        display: grid;
+        place-items: center;
+        inline-size: var(--alto-boton);
+        block-size: var(--alto-boton);
+        border-radius: var(--r-boton);
+        background: color-mix(in oklab, var(--gris) 12%, var(--papel));
+        color: var(--gris);
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: background-color .15s, color .15s;
+
+        .bi { display: grid }
+        &:is(:hover, :focus-visible, :active) { background: var(--marca); color: white }
+        &:active { background: color-mix(in oklab, var(--marca) 85%, black) }
+      }
+
+      /* Preguntas */
+      details { border: var(--borde); border-radius: var(--r-pieza); background: var(--papel) }
+      summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: .85rem 1.1rem;
+        border-radius: var(--r-pieza);
+        cursor: pointer;
+        list-style: none;
+
+        &::-webkit-details-marker { display: none }
+        &:hover { color: var(--verde) }
+        .bi { flex: none; transition: rotate .2s }
+      }
+      [open] summary .bi { rotate: 45deg }
+      details p { padding: 0 1.1rem 1.1rem; color: var(--gris) }
+
+      /* Pie */
+      footer {
+        background: var(--verde);
+        color: var(--papel);
+
+        .columnas { display: grid; grid-template-columns: 1.7fr repeat(3, auto); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); padding-block: 3rem 2.5rem }
+        .marca img { filter: brightness(0) invert(1) }
+        .marca a { display: inline-block; margin-block-start: .6rem }
+        h2 { font: 700 1rem/1.5 var(--texto); letter-spacing: 0 }
+        ul { margin-block-start: .4rem }
+        li a { display: inline-block; padding-block: .25rem; color: var(--sobre-verde); font-size: var(--t-chico); text-decoration: none }
+        li a:hover { color: var(--papel); text-decoration: underline }
+        :focus-visible { outline-color: var(--papel) }
+
+        .cierre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem; padding-block: 1.1rem 1.6rem; border-block-start: 1px solid var(--linea-verde); color: var(--sobre-verde); font-size: var(--t-minimo) }
+
+        @media (max-width: 820px) {
+          .columnas { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+          .marca { grid-column: 1 / -1 }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto }
+        summary .bi, .descarga { transition: none }
       }
     }
   </style>
 </head>
 
 <body>
+  <div class="lienzo">
+    <header class="barra ancho">
+      <a class="yo" href="#inicio"><img src="recursos/lucho.webp" alt="Foto de Lucho" width="42" height="42">Lucho</a>
+      <nav aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#semilla">Mi iniciativa</a>
+        <a href="#programas">Mis herramientas</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </header>
 
-  <header class="barra">
-    <a class="yo" href="#inicio"><img src="recursos/lucho.webp" alt="Foto de Lucho" width="52" height="52">Lucho</a>
-    <nav aria-label="Secciones">
-      <a href="#semilla">Mi iniciativa</a>
-      <a href="#programas">Mis herramientas</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
-    <a class="pildora" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-  </header>
+    <main class="ancho">
+      <section class="inicio" id="inicio" tabindex="-1">
+        <div>
+          <p class="lema"><i class="bi bi-book" aria-hidden="true"></i>Una vida dedicada a la educación y la tecnología</p>
+          <h1>Construyo una iniciativa en pro de la <span class="v">educación</span> desde un enfoque humanista, apoyada en la <span class="b">tecnología</span>, el <span class="b">arte</span> y el <span class="b">diseño</span>.</h1>
+          <p class="bajada">Planto ideas desde la educación y la tecnología para apoyar un mundo mejor.</p>
+          <ul class="redes" aria-label="Mis redes">
+            <li><a class="boton" href="https://x.com/semillain"><i class="bi bi-twitter-x" aria-hidden="true"></i>X</a></li>
+            <li><a class="boton" href="https://www.youtube.com/@Semilla-in"><i class="bi bi-youtube" aria-hidden="true"></i>YouTube</a></li>
+            <li><a class="boton" href="https://github.com/luiscorreal"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
+            <li><a class="boton" href="https://substack.com/@luiscorreal"><i class="bi bi-substack" aria-hidden="true"></i>Substack</a></li>
+          </ul>
+        </div>
+        <img class="ilustracion" src="recursos/semilla_background.webp" width="1152" height="864"
+          alt="Una mano sostiene una planta que nace y otra deja caer una semilla. Alrededor hay personas que dibujan, programan, leen y aprenden en grupo">
+      </section>
 
-  <main>
-    <section class="inicio" id="inicio">
-      <div class="ancho">
-        <p class="trayectoria"><span aria-hidden="true"><i class="bi bi-book" aria-hidden="true"></i><i class="bi bi-code-slash" aria-hidden="true"></i><i class="bi bi-brush" aria-hidden="true"></i></span>Una vida dedicada a la educación y la tecnología</p>
-        <h1><span>Construyo una iniciativa</span> en pro de la educación desde un enfoque humanista, apoyada en la
-          tecnología, el arte y el diseño.</h1>
+      <section id="semilla" tabindex="-1" aria-labelledby="t-semilla">
+        <p class="rotulo" style="text-align:center">Mi iniciativa</p>
+        <div class="iniciativa">
+          <img src="recursos/semilla_logo.png" alt="Semilla" width="166" height="60">
+          <h2 id="t-semilla">Plantar ideas para apoyar un mundo mejor</h2>
+          <p>Semilla es mi iniciativa social: Trabajo en pro de la educación desde un enfoque humanista, apoyado en la tecnología, el arte y el diseño.</p>
+          <ul class="etiquetas" aria-label="Áreas"><li><span>Educación</span></li><li><span>Tecnología</span></li><li><span>Arte</span></li><li><span>Diseño</span></li></ul>
+          <a class="boton" href="https://semilla.in">Visitar semilla.in <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </section>
 
-
-        <ul class="centro redes" aria-label="Mis redes">
-          <li><a class="pildora clara" href="https://x.com/semillain"><i class="bi bi-twitter-x" aria-hidden="true"></i>X</a></li>
-          <li><a class="pildora clara" href="https://www.youtube.com/@Semilla-in"><i class="bi bi-youtube" aria-hidden="true"></i>YouTube</a></li>
-          <li><a class="pildora clara" href="https://github.com/luiscorreal"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a></li>
-          <li><a class="pildora clara" href="https://substack.com/@luiscorreal"><i class="bi bi-substack" aria-hidden="true"></i>Substack</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="franja" id="semilla">
-      <div class="presenta">
-        <h2>Mi iniciativa</h2>
-        <ul class="marcas">
-          <li><a href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla" width="105"
-                height="38"></a></li>
-        </ul>
-      </div>
-    <div class="ancho negro">
-      <h2>Plantar ideas para apoyar un mundo mejor</h2>
-      <a class="placa" href="https://semilla.in"><img src="recursos/semilla_logo.png" alt="Semilla, ir a semilla.in"
-          width="141" height="51"></a>
-      <div style="text-align: center;">
-        <span style="max-width: 520px;display: inline-block;">Semilla es mi iniciativa social: Trabajo en pro de la educación desde un enfoque humanista, apoyado en la tecnología, el arte y el diseño.</span>
-      </div>
-      <div class="centro"><a class="pildora clara" href="https://semilla.in">Visitar semilla.in <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
-    </div>
-    </div>
-
-    <section class="nubes" id="programas">
-      <div class="presenta">
-        <h2>Mis herramientas</h2>
-        <ul class="marcas">
-          <li><a href="#toolboxrightnow"><img src="recursos/toolboxrightnow.webp" alt="" width="34"
-                height="34">ToolboxRightNow</a></li>
-          <li><a href="#flatphpmyadmin"><img src="recursos/flatphpmyadmin.webp" alt="" width="30"
-                height="30">FlatPhpMyAdmin</a></li>
-          <li><a href="#quickleader"><img src="recursos/quickleader.webp" alt="" width="34"
-                height="34">QuickLeader</a></li>
-        </ul>
-      </div>
-      <div class="programas">
-        <article class="programa" id="toolboxrightnow" data-repo="ToolboxRightNow">
-          <img src="recursos/toolbox_claro.webp"
-            alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400"
-            height="788">
-          <div>
-            <h3>ToolboxRightNow</h3>
-            <p class="version"><a href="https://github.com/semilla-in/ToolboxRightNow/releases/latest">Versión 1.2</a> · <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
-            <p>Tus carpetas, programas y sitios web, siempre al borde de la pantalla. La barra permanece oculta y se
-              despliega al acercar el cursor.</p>
+      <section id="programas" tabindex="-1" aria-labelledby="t-programas">
+        <div class="cabeza">
+          <p class="rotulo">Programas para descargar</p>
+          <h2 id="t-programas">Mis herramientas</h2>
+        </div>
+        <div class="tarjetas">
+          <article class="tarjeta" id="toolboxrightnow" data-repo="ToolboxRightNow">
+            <div class="muestra" style="--fondo:#c9dcea"><img src="recursos/toolbox_claro.webp" alt="La barra de ToolboxRightNow en el borde de la pantalla, junto al panel de Configuración" width="1400" height="788"></div>
+            <div class="nombre">
+              <h3>ToolboxRightNow</h3>
+              <a class="version" href="https://github.com/semilla-in/ToolboxRightNow/releases/latest" aria-label="Versión 1.2 de ToolboxRightNow">v1.2</a>
+              <time datetime="2026-12-29">29 de diciembre de 2026</time>
+            </div>
+            <p>Tus carpetas, programas y sitios web, siempre al borde de la pantalla. La barra permanece oculta y se despliega al acercar el cursor.</p>
             <ul class="etiquetas" aria-label="Etiquetas">
               <li><a href="https://github.com/topics/desktop">desktop</a></li>
               <li><a href="https://github.com/topics/launcher">launcher</a></li>
@@ -746,24 +465,21 @@
               <li><a href="https://github.com/topics/windows">windows</a></li>
             </ul>
             <div class="acciones">
-              <a class="boton" style="--marca:#0078d4"
-                href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe"><span><img
-                    src="recursos/windows.png" alt="" width="26" height="26"></span>
-                <div><small>Descargar para</small><b>Windows</b></div>
-              </a>
-              <a class="boton git" href="https://github.com/semilla-in/ToolboxRightNow"
-                aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
+              <span aria-hidden="true">Descarga para</span>
+              <ul aria-label="Descargas de ToolboxRightNow">
+                <li><a class="descarga" style="--marca:var(--windows)" href="https://github.com/semilla-in/ToolboxRightNow/releases/latest/download/ToolboxRightNow.exe" title="Descargar para Windows" aria-label="Descargar ToolboxRightNow para Windows"><i class="bi bi-windows" aria-hidden="true"></i></a></li>
+              </ul>
+              <a class="boton" href="https://github.com/semilla-in/ToolboxRightNow" aria-label="Ver detalles de ToolboxRightNow">Ver detalles</a>
             </div>
-          </div>
-        </article>
-        <article class="programa" id="flatphpmyadmin" data-repo="FlatPhpMyAdmin">
-          <img src="recursos/flat_oscuro.webp"
-            alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788">
-          <div>
-            <h3>FlatPhpMyAdmin</h3>
-            <p class="version"><a href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest">Versión 1.0.0</a> · <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
-            <p>Un phpMyAdmin plano y moderno. Le pone un nombre y un color a cada servidor para que no confundas
-              producción con pruebas.</p>
+          </article>
+          <article class="tarjeta" id="flatphpmyadmin" data-repo="FlatPhpMyAdmin">
+            <div class="muestra" style="--fondo:#dcdbe0"><img src="recursos/flat_oscuro.webp" alt="Datos de una tabla en FlatPhpMyAdmin, con el tema oscuro y el servidor de producción marcado en rojo" width="1400" height="788"></div>
+            <div class="nombre">
+              <h3>FlatPhpMyAdmin</h3>
+              <a class="version" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest" aria-label="Versión 1.0.0 de FlatPhpMyAdmin">v1.0.0</a>
+              <time datetime="2026-12-29">29 de diciembre de 2026</time>
+            </div>
+            <p>Un phpMyAdmin plano y moderno. Le pone un nombre y un color a cada servidor para que no confundas producción con pruebas.</p>
             <ul class="etiquetas" aria-label="Etiquetas">
               <li><a href="https://github.com/topics/addon">addon</a></li>
               <li><a href="https://github.com/topics/browser-extension">browser-extension</a></li>
@@ -774,116 +490,90 @@
               <li><a href="https://github.com/topics/phpmyadmin">phpmyadmin</a></li>
             </ul>
             <div class="acciones">
-              <a class="boton" style="--marca:#1a6fc4"
-                href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip"><span><img
-                    src="recursos/chrome.png" alt="" width="26" height="26"><img src="recursos/edge.png" alt="" width="26"
-                    height="26"></span>
-                <div><small>Descargar para</small><b>Chrome y Edge</b></div>
-              </a>
-              <a class="boton" style="--marca:#cc4a1a"
-                href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-firefox.zip"><span><img
-                    src="recursos/firefox.png" alt="" width="26" height="26"></span>
-                <div><small>Descargar para</small><b>Firefox</b></div>
-              </a>
-              <a class="boton git" href="https://github.com/semilla-in/FlatPhpMyAdmin"
-                aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
+              <span aria-hidden="true">Descarga para</span>
+              <ul aria-label="Descargas de FlatPhpMyAdmin">
+                <li><a class="descarga" style="--marca:var(--chrome)" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip" title="Descargar para Chrome" aria-label="Descargar FlatPhpMyAdmin para Chrome"><i class="bi bi-browser-chrome" aria-hidden="true"></i></a></li>
+                <li><a class="descarga" style="--marca:var(--edge)" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-chrome-edge.zip" title="Descargar para Edge" aria-label="Descargar FlatPhpMyAdmin para Edge"><i class="bi bi-browser-edge" aria-hidden="true"></i></a></li>
+                <li><a class="descarga" style="--marca:var(--firefox)" href="https://github.com/semilla-in/FlatPhpMyAdmin/releases/latest/download/FlatPhpMyAdmin-firefox.zip" title="Descargar para Firefox" aria-label="Descargar FlatPhpMyAdmin para Firefox"><i class="bi bi-browser-firefox" aria-hidden="true"></i></a></li>
+              </ul>
+              <a class="boton" href="https://github.com/semilla-in/FlatPhpMyAdmin" aria-label="Ver detalles de FlatPhpMyAdmin">Ver detalles</a>
             </div>
-          </div>
-        </article>
-        <article class="programa" id="quickleader" data-repo="QuickLeader">
-          <img src="recursos/quickleader_claro.webp"
-            alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha"
-            width="1400" height="788">
-          <div>
-            <h3>QuickLeader</h3>
-            <p class="version"><a href="https://github.com/semilla-in/QuickLeader/releases/latest">Versión 0.8.0</a> · <time datetime="2026-12-31">31 de diciembre de 2026</time></p>
-            <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota
-              y copia el resultado.</p>
+          </article>
+          <article class="tarjeta" id="quickleader" data-repo="QuickLeader">
+            <div class="muestra" style="--fondo:#cfe3de"><img src="recursos/quickleader_claro.webp" alt="QuickLeader con una imagen anotada: etiquetas con letras, marcas y la lista de notas a la derecha" width="1400" height="788"></div>
+            <div class="nombre">
+              <h3>QuickLeader</h3>
+              <a class="version" href="https://github.com/semilla-in/QuickLeader/releases/latest" aria-label="Versión 0.8.0 de QuickLeader">v0.8.0</a>
+              <time datetime="2026-12-31">31 de diciembre de 2026</time>
+            </div>
+            <p>Explica una imagen en segundos. Pega una captura, señala cada punto con una letra, escribe o dicta su nota y copia el resultado.</p>
             <ul class="etiquetas" aria-label="Etiquetas">
               <li><a href="https://github.com/topics/annotation">annotation</a></li>
+              <li><a href="https://github.com/topics/ia-feedback">ia-feedback</a></li>
               <li><a href="https://github.com/topics/screenshot">screenshot</a></li>
               <li><a href="https://github.com/topics/speech-to-text">speech-to-text</a></li>
               <li><a href="https://github.com/topics/windows">windows</a></li>
             </ul>
             <div class="acciones">
-              <a class="boton" style="--marca:#0d8a7c"
-                href="https://github.com/semilla-in/QuickLeader/releases/latest/download/QuickLeader.zip"><span><img
-                    src="recursos/windows.png" alt="" width="26" height="26"></span>
-                <div><small>Descargar para</small><b>Windows</b></div>
-              </a>
-              <a class="boton git" href="https://github.com/semilla-in/QuickLeader"
-                aria-label="Ver detalles de QuickLeader">Ver detalles</a>
+              <span aria-hidden="true">Descarga para</span>
+              <ul aria-label="Descargas de QuickLeader">
+                <li><a class="descarga" style="--marca:var(--windows)" href="https://github.com/semilla-in/QuickLeader/releases/latest/download/QuickLeader.zip" title="Descargar para Windows" aria-label="Descargar QuickLeader para Windows"><i class="bi bi-windows" aria-hidden="true"></i></a></li>
+              </ul>
+              <a class="boton" href="https://github.com/semilla-in/QuickLeader" aria-label="Ver detalles de QuickLeader">Ver detalles</a>
             </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="preguntas" tabindex="-1" aria-labelledby="t-preguntas">
+        <div class="cabeza">
+          <p class="rotulo">Preguntas frecuentes</p>
+          <h2 id="t-preguntas">Por si tienes preguntas</h2>
+        </div>
+        <div class="preguntas">
+          <div>
+            <details> <summary>¿Tengo que instalar ToolboxRightNow?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>No. Guarda el archivo en una carpeta fija y ábrelo. Se ha probado en Windows 11 y requiere .NET Framework 4.5 o posterior.</p> </details>
+            <details> <summary>¿Por qué Windows puede mostrar una advertencia al abrirlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Porque el programa no tiene firma digital. La advertencia puede aparecer la primera vez que lo abres.</p> </details>
+            <details> <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar. ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de los sitios web que agregas.</p> </details>
           </div>
-        </article>
-      </div>
-    </section>
-
-
-
-    <section class="franja" id="preguntas">
-      <h2>Por si tienes preguntas</h2>
-      <div class="preguntas">
-        <details>
-          <summary>¿Tengo que instalar ToolboxRightNow?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>No. Guarda el archivo en una carpeta fija y ábrelo. Se ha probado en Windows 11 y requiere .NET Framework
-            4.5 o posterior.</p>
-        </details>
-        <details>
-          <summary>¿Por qué Windows puede mostrar una advertencia al abrirlo?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>Porque el programa no tiene firma digital. La advertencia puede aparecer la primera vez que lo abres.</p>
-        </details>
-        <details>
-          <summary>¿Qué pasa con mis datos?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>Tus preferencias se guardan solo en tu equipo. FlatPhpMyAdmin y QuickLeader no envían datos a ningún lugar.
-            ToolboxRightNow se conecta a internet para consultar si hay una versión nueva y para obtener los datos de
-            los sitios web que agregas.</p>
-        </details>
-        <details>
-          <summary>¿Puedo volver al phpMyAdmin original?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>Sí. Un interruptor lo devuelve al instante. FlatPhpMyAdmin solo cambia cómo se ve en tu navegador, y solo
-            en los sitios donde la actives.</p>
-        </details>
-        <details>
-          <summary>¿FlatPhpMyAdmin se queda instalada en Firefox?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary>
-          <p>Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En
-            Chrome y Edge sí permanece.</p>
-        </details>
-      </div>
-    </section>
-  </main>
+          <div>
+            <details> <summary>¿Puedo volver al phpMyAdmin original?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Sí. Un interruptor lo devuelve al instante. FlatPhpMyAdmin solo cambia cómo se ve en tu navegador, y solo en los sitios donde la actives.</p> </details>
+            <details> <summary>¿FlatPhpMyAdmin se queda instalada en Firefox?<i class="bi bi-plus-lg" aria-hidden="true"></i></summary><p>Todavía no. Firefox la quita al cerrarse, porque la versión firmada por Mozilla aún no está disponible. En Chrome y Edge sí permanece.</p> </details>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <footer>
     <div class="ancho">
       <div class="columnas">
-        <div><img src="recursos/semilla_logo.png" alt="Semilla" width="141" height="51">
-          <p><a href="https://semilla.in">https://semilla.in</a></p>
-        </div>
-        <div>
-          <h3>Programas</h3>
-          <ul>
-            <li><a href="https://github.com/semilla-in/ToolboxRightNow">ToolboxRightNow</a></li>
-            <li><a href="https://github.com/semilla-in/FlatPhpMyAdmin">FlatPhpMyAdmin</a></li>
-            <li><a href="https://github.com/semilla-in/QuickLeader">QuickLeader</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Enlaces</h3>
-          <ul>
-            <li><a href="https://semilla.in">Semilla</a></li>
-            <li><a href="https://github.com/luiscorreal">GitHub</a></li>
-            <li><a href="https://x.com/semillain">X</a></li>
-            <li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li>
-            <li><a href="mailto:contacto@semilla.in">contacto@semilla.in</a></li>
-          </ul>
-        </div>
+        <div class="marca"><img src="recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
+        <div><h2>Secciones</h2><ul><li><a href="#semilla">Mi iniciativa</a></li><li><a href="#programas">Mis herramientas</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+        <div><h2>Programas</h2><ul><li><a href="https://github.com/semilla-in/ToolboxRightNow">ToolboxRightNow</a></li><li><a href="https://github.com/semilla-in/FlatPhpMyAdmin">FlatPhpMyAdmin</a></li><li><a href="https://github.com/semilla-in/QuickLeader">QuickLeader</a></li></ul></div>
+        <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
       </div>
-      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome,
-          Edge y Firefox son marcas de sus propietarios.</span></div>
+      <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge y Firefox son marcas de sus propietarios.</span></div>
     </div>
   </footer>
 
   <script type="module">
+    // Marca en el menú la sección visible
+    const enlaces = document.querySelectorAll('.barra nav a');
+    const marcar = actual => enlaces.forEach(a => a === actual ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (CSS.supports('scroll-target-group: auto')) {
+      const leerActual = () => marcar(document.querySelector('.barra nav a:target-current'));
+      leerActual();
+      document.addEventListener('scrollend', () => requestAnimationFrame(() => requestAnimationFrame(leerActual)));
+    } else {
+      const vigia = new IntersectionObserver(vistas => vistas.filter(v => v.isIntersecting).forEach(({ target }) => {
+        const actual = document.querySelector(`.barra nav a[href="#${target.id}"]`);
+        enlaces.forEach(a => a.classList.toggle('actual', a === actual));
+        marcar(actual);
+      }), { rootMargin: '-50% 0px' });
+      document.querySelectorAll('main > section').forEach(s => vigia.observe(s));
+    }
+
     // La versión, la fecha y las etiquetas se leen de GitHub. Si no responde, quedan las escritas arriba.
     const leer = async ruta => {
       const r = await fetch(`https://api.github.com/repos/semilla-in/${ruta}`);
@@ -895,8 +585,9 @@
     for (const programa of document.querySelectorAll('[data-repo]')) {
       const { repo } = programa.dataset;
       leer(`${repo}/releases/latest`).then(({ tag_name, published_at }) => {
-        const dia = new Date(published_at), tiempo = programa.querySelector('time');
-        programa.querySelector('.version a').textContent = `Versión ${tag_name.replace(/^v/, '')}`;
+        const dia = new Date(published_at), tiempo = programa.querySelector('time'), version = programa.querySelector('.version'), numero = tag_name.replace(/^v/, '');
+        version.textContent = `v${numero}`;
+        version.ariaLabel = `Versión ${numero} de ${repo}`;
         tiempo.dateTime = fecha(dia, 'en-CA', { year: 'numeric', month: '2-digit', day: '2-digit' });
         tiempo.textContent = fecha(dia, 'es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
       }).catch(() => {});
@@ -913,7 +604,6 @@
       }).catch(() => {});
     }
   </script>
-
 </body>
 
 </html>
