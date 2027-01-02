@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+    <html lang="es">
+      <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complemento de chat para clientes de la plataforma Messenger</title>
+<meta name="description" content="Facebook abre la beta pública del chat de Messenger para sitios web: qué ofrece a las empresas y a sus clientes, y cómo ponerlo a funcionar.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Complemento de chat para clientes de la plataforma Messenger">
+<meta property="og:description" content="Facebook abre la beta pública del chat de Messenger para sitios web: qué ofrece a las empresas y a sus clientes, y cómo ponerlo a funcionar.">
+<meta property="og:site_name" content="Mis publicaciones">
+<link rel="canonical" href="https://luiscorreal.github.io/blog/post_1798840588810/">
+<meta property="og:url" content="https://luiscorreal.github.io/blog/post_1798840588810/">
+<link rel="alternate" type="application/rss+xml" title="Mis publicaciones" href="https://luiscorreal.github.io/blog/feed.xml">
+<meta property="og:image" content="https://luiscorreal.github.io/blog/post_1798840588810/assets/imagen-1-91e6bc32-social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2017-12-04T12:00:00-05:00">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Complemento de chat para clientes de la plataforma Messenger", "description": "Facebook abre la beta pública del chat de Messenger para sitios web: qué ofrece a las empresas y a sus clientes, y cómo ponerlo a funcionar.", "image": "https://luiscorreal.github.io/blog/post_1798840588810/assets/imagen-1-91e6bc32-social.jpg", "datePublished": "2017-12-04T12:00:00-05:00", "dateModified": "2017-12-04T12:00:00-05:00", "inLanguage": "es", "author": {"@type": "Person", "name": "Luis Correa"}, "articleSection": "Tecnología", "keywords": "Facebook, Messenger, atención al cliente, sitios web", "mainEntityOfPage": "https://luiscorreal.github.io/blog/post_1798840588810/"}</script>
+        <link rel="icon" href="https://luiscorreal.github.io/favicon.ico">
+        <link rel="preload" href="https://luiscorreal.github.io/recursos/sourceserif4-semibold.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="https://luiscorreal.github.io/recursos/bootstrap-icons/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://luiscorreal.github.io/recursos/estilo.css?v=de74983a">
+        <style>
+        .slb-cards, .slb-card {
+          --slb-gap: 1rem;
+          --slb-gap-small: 0.5rem;
+          --slb-card-min: 17rem;
+          --slb-radius: 0.5rem;
+          --slb-small: 0.9rem;
+          --slb-line: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        }
+        .slb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--slb-card-min)), 1fr)); align-items: start; gap: calc(var(--slb-gap) * 1.5); margin-block: var(--slb-gap); }
+        .slb-card { display: grid; gap: var(--slb-gap-small); padding: var(--slb-gap); border: var(--slb-line); border-radius: var(--slb-radius); overflow: clip; overflow-wrap: break-word; }
+        .slb-card > img { display: block; inline-size: calc(100% + 2 * var(--slb-gap)); max-inline-size: none; margin: calc(-1 * var(--slb-gap)) calc(-1 * var(--slb-gap)) var(--slb-gap-small); aspect-ratio: 3 / 2; object-fit: cover; }
+        .slb-card > :is(h3, p) { margin: 0; }
+        .slb-card > h3 { font-size: 1.25em; line-height: 1.25; }
+        .slb-card > h3 a { color: inherit; }
+        .slb-card > .slb-meta { font-size: var(--slb-small); opacity: 0.8; }
+      </style>
+        <style>
+        :root {
+          --slb-step: 1rem;
+          --slb-step-small: 0.5rem;
+          --slb-step-large: 2.5rem;
+          --slb-text-width: 42rem;
+          --slb-data: 0.9rem;
+          --slb-corner: 0.5rem;
+          --slb-border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+          --slb-fill: color-mix(in srgb, currentColor 7%, transparent);
+        }
+        .slb-lead { max-inline-size: var(--slb-text-width); margin-block: var(--slb-step-small) 0; font-size: 1.15em; opacity: 0.8; }
+        .slb-categories ul { display: flex; flex-wrap: wrap; gap: var(--slb-step-small) var(--slb-step); margin: var(--slb-step) 0; padding: 0; list-style: none; font-size: var(--slb-data); }
+        .slb-categories [aria-current] { color: inherit; font-weight: 700; }
+        .slb-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--slb-step); margin-block-start: var(--slb-step-large); font-size: var(--slb-data); }
+        .slb-post { max-inline-size: var(--slb-text-width); margin-inline: auto; }
+        .slb-post > header { display: grid; gap: var(--slb-step); margin-block-end: var(--slb-step-large); }
+        .slb-post > header > :is(h1, p) { margin: 0; }
+        .slb-post > header > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--slb-corner); }
+        .slb-post > header > .slb-meta, .slb-post > footer { font-size: var(--slb-data); }
+        .slb-post > footer { display: grid; gap: var(--slb-step); margin-block-start: var(--slb-step-large); padding-block-start: var(--slb-step); border-block-start: var(--slb-border); }
+        .slb-post > footer p { margin: 0; }
+        .slb-tags { display: flex; flex-wrap: wrap; gap: var(--slb-step-small); margin: 0; padding: 0; list-style: none; }
+        .slb-tags li { padding: 0.15em 0.7em; border: var(--slb-border); border-radius: 1em; }
+        .slb-text > * { margin-block: 0; }
+        .slb-text > * + * { margin-block-start: 1.15em; }
+        .slb-text > * + :is(h2, h3, h4) { margin-block-start: 1.8em; }
+        .slb-text :is(ul, ol) { padding-inline-start: 1.5em; }
+        .slb-text img { display: block; max-inline-size: 100%; block-size: auto; border-radius: var(--slb-corner); }
+        .slb-text blockquote { margin-inline: 0; padding-inline-start: var(--slb-step); border-inline-start: 3px solid currentColor; opacity: 0.85; }
+        .slb-text :is(blockquote, li, td, th) > p { margin-block: 0; }
+        .slb-text :is(blockquote, li, td, th) > p + p { margin-block-start: 0.7em; }
+        .slb-text code { padding: 0.1em 0.35em; border-radius: 0.25em; background: var(--slb-fill); font: 0.88em / 1.5 ui-monospace, Consolas, monospace; }
+        .slb-text pre { overflow-x: auto; padding: var(--slb-step); border: var(--slb-border); border-radius: var(--slb-corner); background: var(--slb-fill); }
+        .slb-text pre code { padding: 0; background: none; }
+        .slb-text hr { border: 0; border-block-start: var(--slb-border); margin-block: var(--slb-step-large); }
+        .slb-text table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; }
+        .slb-text :is(th, td) { padding: var(--slb-step-small); border: var(--slb-border); text-align: start; vertical-align: top; }
+        .slb-text th { background: var(--slb-fill); }
+        @media print { .slb-categories, .slb-pages { display: none; } }
+      </style>
+      </head>
+      <body>
+        <div class="lienzo">
+          <header class="barra ancho">
+        <a class="yo" href="https://luiscorreal.github.io/#inicio"><img src="https://luiscorreal.github.io/recursos/lucho.webp" alt="Foto de Lucho" width="42" height="42">Lucho</a>
+        <nav aria-label="Secciones">
+          <a href="https://luiscorreal.github.io/#inicio">Inicio</a>
+          <a href="https://luiscorreal.github.io/#semilla">Mi iniciativa</a>
+          <a href="https://luiscorreal.github.io/herramientas/" data-bloque="programas">Mis herramientas</a>
+        </nav>
+        <a class="boton lleno" href="mailto:semilla.email@gmail.com">Contacto <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </header>
+          <main class="ancho"><article class="slb-post">
+      <header>
+        <p class="slb-meta"><a href="https://luiscorreal.github.io/blog/categoria/tecnologia/">Tecnología</a> · Por Luis Correa · <time datetime="2017-12-04">4 de diciembre de 2017</time></p>
+        <h1>Complemento de chat para clientes de la plataforma Messenger</h1>
+        
+        
+      </header>
+      <div class="slb-text">
+<img loading="lazy" alt="Logo de Messenger sobre fondo azul con el texto «Messenger Platform Customer Chat»" height="600" src="assets/imagen-1-91e6bc32.webp" width="1200" /><p>El pasado 30 de noviembre Facebook puso en fase beta pública el <a href="https://blog.messengerdevelopers.com/messenger-customer-chat-open-beta-16b11879637">nuevo complemento de chat de clientes</a> de su plataforma de mensajería <a href="https://www.messenger.com/">Messenger</a> para sitios web; el cual le permite a cualquier sitio web instalar de forma sencilla un sistema de comunicaciones con sus clientes siendo compatible con capacidades como pagos, Programación neurolingüística, y cualquier otro medio interactivo soportado actualmente en dicha plataforma.</p><p> Dicho complemento había sido anunciado a principios del mes de noviembre de forma cerrada y ahora se abre debido a las buenas retroalimentaciones dadas por los usuarios seleccionados de su comunidad de desarrolladores quienes lo utilizaron durante varias semanas; en base a dichas retroalimentaciones se ha depurado y creado una hoja de ruta, la cual ha permitido llegar a la versión actual con mejoras en diferentes aspectos.</p><p>Los clientes podrán retomar dichos hilos de conversación de forma natural y transparente desde su cuenta de Facebook Messenger accediendo desde cualquier dispositivo y sistema operativo que cuente con apps para acceder a la plataforma Messenger; es así como un cliente podrá iniciar una conversación en la página de inicio de un sitio web y continuarla cómodamente desde su tableta o celular utilizando de forma integral todos los servicios.</p><p>Las pretensiones “publica<em>s”</em> de Facebook son crear experiencias que faciliten la conexión entre clientes y sitios web de empresas utilizando su infraestructura y priorizando la transición entre diferentes medios sin interrumpir ni perder el contexto de la conversación. “Esto facilita que los clientes continúen la conversación con una empresa cuando y donde les resulte más conveniente”.</p><p>Son necesarios sólo 3 pasos para poner a funcionar el complemento en cualquier sitio web y Facebook los explica de forma sencilla y detallada dándonos también claves para capturar información sobre los clientes que nos contactan y personalizar el comportamiento y los contenidos mostrados por defecto en la ventana de conversación.</p><p>No pasará mucho tiempo para ver la respuesta comercial de Twitter, Google y otros gigantes de la tecnología.</p>
+      </div>
+      <footer>
+        <ul class="slb-tags" aria-label="Etiquetas"><li>Facebook</li><li>Messenger</li><li>atención al cliente</li><li>sitios web</li></ul>
+        
+        <p><a href="https://luiscorreal.github.io/blog/">Ver todos los posts</a></p>
+      </footer>
+    </article></main>
+        </div>
+        <footer>
+        <div class="ancho">
+          <div class="columnas">
+            <div class="marca"><img src="https://luiscorreal.github.io/recursos/semilla_logo.png" alt="Semilla" width="133" height="48"><a href="https://semilla.in">https://semilla.in</a></div>
+            <div><h2>Secciones</h2><ul><li><a href="https://luiscorreal.github.io/#semilla">Mi iniciativa</a></li><li><a href="https://luiscorreal.github.io/herramientas/">Mis herramientas</a></li></ul></div>
+            <div><h2>Programas</h2><ul><li><a href="https://luiscorreal.github.io/herramientas/toolboxrightnow/">ToolboxRightNow</a></li><li><a href="https://luiscorreal.github.io/herramientas/flatphpmyadmin/">FlatPhpMyAdmin</a></li><li><a href="https://luiscorreal.github.io/herramientas/quickleader/">QuickLeader</a></li><li><a href="https://luiscorreal.github.io/herramientas/gimpaddons/">GIMP Add-ons</a></li><li><a href="https://luiscorreal.github.io/herramientas/inkscapeaddons/">Inkscape Add-ons</a></li></ul></div>
+            <div><h2>Redes</h2><ul><li><a href="https://x.com/semillain">X</a></li><li><a href="https://www.youtube.com/@Semilla-in">YouTube</a></li><li><a href="https://github.com/luiscorreal">GitHub</a></li><li><a href="https://substack.com/@luiscorreal">Substack</a></li></ul></div>
+          </div>
+          <div class="cierre"><span>Medellín, Colombia</span><span>Los logos de Windows, Chrome, Edge, Firefox, GIMP e Inkscape son marcas de sus propietarios.</span></div>
+        </div>
+      </footer>
+        <script type="module" src="https://luiscorreal.github.io/recursos/sitio.js?v=8acedcf0"></script>
+      </body>
+    </html>
