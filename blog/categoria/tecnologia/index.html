@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+    <html lang="es">
+      <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tecnología · Mis publicaciones</title>
+<meta name="description" content="Tecnología · Mis publicaciones">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tecnología · Mis publicaciones">
+<meta property="og:description" content="Tecnología · Mis publicaciones">
+<meta property="og:site_name" content="Mis publicaciones">
+<link rel="canonical" href="https://luiscorreal.github.io/blog/categoria/tecnologia/">
+<meta property="og:url" content="https://luiscorreal.github.io/blog/categoria/tecnologia/">
+<link rel="alternate" type="application/rss+xml" title="Mis publicaciones" href="https://luiscorreal.github.io/blog/feed.xml">
+<meta name="twitter:card" content="summary">
+        <meta name="color-scheme" content="light dark">
+        <style>
+          :root {
+            /* Colores base; los demás se derivan de ellos. */
+            --marca: #0f766e;
+            --papel: #ffffff;
+            --tinta: #16181d;
+
+            --fondo: light-dark(color-mix(in oklab, var(--papel), var(--marca) 3%), color-mix(in oklab, var(--tinta), var(--marca) 6%));
+            --texto: light-dark(var(--tinta), color-mix(in oklab, var(--papel), var(--tinta) 10%));
+            --acento: light-dark(var(--marca), color-mix(in oklab, var(--marca), var(--papel) 52%));
+            --linea: color-mix(in oklab, var(--texto), var(--fondo) 84%);
+
+            --letra-titulos: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+            --letra-datos: system-ui, 'Segoe UI', Roboto, sans-serif;
+            --talla-texto: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+            --talla-datos: 0.9rem;
+            --talla-marca: 1.25rem;
+            --talla-h1: clamp(1.9rem, 1.4rem + 2.4vw, 3.1rem);
+            --talla-h2: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+            --paso-1: 0.5rem;
+            --paso-2: 1rem;
+            --paso-3: 1.5rem;
+            --paso-4: 2.5rem;
+            --ancho: 60rem;
+            --borde: 1px solid var(--linea);
+            color-scheme: light dark;
+          }
+          html { background: var(--fondo); color: var(--texto); font: var(--talla-texto) / 1.65 var(--letra-titulos); text-size-adjust: 100%; }
+          body { margin: 0; padding-inline: clamp(var(--paso-2), 5vw, var(--paso-4)); overflow-wrap: break-word; }
+          h1, h2, h3, h4 { margin-block: 0; line-height: 1.2; text-wrap: balance; }
+          h1 { font-size: var(--talla-h1); letter-spacing: -0.015em; }
+          h2 { font-size: var(--talla-h2); }
+          p { margin-block: 0; text-wrap: pretty; }
+          img { max-inline-size: 100%; block-size: auto; }
+          a { color: var(--acento); text-underline-offset: 0.18em; }
+          a:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+          .cabecera, main, .pie { max-inline-size: var(--ancho); margin-inline: auto; }
+          .cabecera { padding-block: var(--paso-3); border-block-end: var(--borde); font-size: var(--talla-marca); font-weight: 700; }
+          .cabecera a { color: inherit; text-decoration: none; }
+          .cabecera a:hover { text-decoration: underline; }
+          main { padding-block: var(--paso-4); }
+          main:focus { outline: none; }
+          .pie { padding-block: var(--paso-3); border-block-start: var(--borde); font: var(--talla-datos) / 1.5 var(--letra-datos); }
+          .saltar { position: absolute; inset-block-start: var(--paso-1); padding: var(--paso-1) var(--paso-2); background: var(--fondo); }
+          .saltar:not(:focus) { clip-path: inset(50%); inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; white-space: nowrap; }
+        </style>
+        <style>
+        .slb-cards, .slb-card {
+          --slb-gap: 1rem;
+          --slb-gap-small: 0.5rem;
+          --slb-card-min: 17rem;
+          --slb-radius: 0.5rem;
+          --slb-small: 0.9rem;
+          --slb-line: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+        }
+        .slb-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--slb-card-min)), 1fr)); align-items: start; gap: calc(var(--slb-gap) * 1.5); margin-block: var(--slb-gap); }
+        .slb-card { display: grid; gap: var(--slb-gap-small); padding: var(--slb-gap); border: var(--slb-line); border-radius: var(--slb-radius); overflow: clip; overflow-wrap: break-word; }
+        .slb-card > img { display: block; inline-size: calc(100% + 2 * var(--slb-gap)); max-inline-size: none; margin: calc(-1 * var(--slb-gap)) calc(-1 * var(--slb-gap)) var(--slb-gap-small); aspect-ratio: 3 / 2; object-fit: cover; }
+        .slb-card > :is(h3, p) { margin: 0; }
+        .slb-card > h3 { font-size: 1.25em; line-height: 1.25; }
+        .slb-card > h3 a { color: inherit; }
+        .slb-card > .slb-meta { font-size: var(--slb-small); opacity: 0.8; }
+      </style>
+        <style>
+        :root {
+          --slb-step: 1rem;
+          --slb-step-small: 0.5rem;
+          --slb-step-large: 2.5rem;
+          --slb-text-width: 42rem;
+          --slb-data: 0.9rem;
+          --slb-corner: 0.5rem;
+          --slb-border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+          --slb-fill: color-mix(in srgb, currentColor 7%, transparent);
+        }
+        .slb-lead { max-inline-size: var(--slb-text-width); margin-block: var(--slb-step-small) 0; font-size: 1.15em; opacity: 0.8; }
+        .slb-categories ul { display: flex; flex-wrap: wrap; gap: var(--slb-step-small) var(--slb-step); margin: var(--slb-step) 0; padding: 0; list-style: none; font-size: var(--slb-data); }
+        .slb-categories [aria-current] { color: inherit; font-weight: 700; }
+        .slb-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--slb-step); margin-block-start: var(--slb-step-large); font-size: var(--slb-data); }
+        .slb-post { max-inline-size: var(--slb-text-width); margin-inline: auto; }
+        .slb-post > header { display: grid; gap: var(--slb-step); margin-block-end: var(--slb-step-large); }
+        .slb-post > header > :is(h1, p) { margin: 0; }
+        .slb-post > header > img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--slb-corner); }
+        .slb-post > header > .slb-meta, .slb-post > footer { font-size: var(--slb-data); }
+        .slb-post > footer { display: grid; gap: var(--slb-step); margin-block-start: var(--slb-step-large); padding-block-start: var(--slb-step); border-block-start: var(--slb-border); }
+        .slb-post > footer p { margin: 0; }
+        .slb-tags { display: flex; flex-wrap: wrap; gap: var(--slb-step-small); margin: 0; padding: 0; list-style: none; }
+        .slb-tags li { padding: 0.15em 0.7em; border: var(--slb-border); border-radius: 1em; }
+        .slb-text > * { margin-block: 0; }
+        .slb-text > * + * { margin-block-start: 1.15em; }
+        .slb-text > * + :is(h2, h3, h4) { margin-block-start: 1.8em; }
+        .slb-text :is(ul, ol) { padding-inline-start: 1.5em; }
+        .slb-text img { display: block; max-inline-size: 100%; block-size: auto; border-radius: var(--slb-corner); }
+        .slb-text blockquote { margin-inline: 0; padding-inline-start: var(--slb-step); border-inline-start: 3px solid currentColor; opacity: 0.85; }
+        .slb-text :is(blockquote, li, td, th) > p { margin-block: 0; }
+        .slb-text :is(blockquote, li, td, th) > p + p { margin-block-start: 0.7em; }
+        .slb-text code { padding: 0.1em 0.35em; border-radius: 0.25em; background: var(--slb-fill); font: 0.88em / 1.5 ui-monospace, Consolas, monospace; }
+        .slb-text pre { overflow-x: auto; padding: var(--slb-step); border: var(--slb-border); border-radius: var(--slb-corner); background: var(--slb-fill); }
+        .slb-text pre code { padding: 0; background: none; }
+        .slb-text hr { border: 0; border-block-start: var(--slb-border); margin-block: var(--slb-step-large); }
+        .slb-text table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; }
+        .slb-text :is(th, td) { padding: var(--slb-step-small); border: var(--slb-border); text-align: start; vertical-align: top; }
+        .slb-text th { background: var(--slb-fill); }
+        @media print { .slb-categories, .slb-pages { display: none; } }
+      </style>
+      </head>
+      <body data-page="index-category">
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+        <header class="cabecera"><a href="https://luiscorreal.github.io/blog/">Mis publicaciones</a></header>
+        <main id="contenido" tabindex="-1"><h1>Tecnología</h1>
+    <p class="slb-lead">Posts de esta categoría</p>
+    <nav class="slb-categories" aria-label="Categorías">
+        <ul>
+          <li><a href="https://luiscorreal.github.io/blog/" >Todos</a></li>
+          <li><a href="https://luiscorreal.github.io/blog/categoria/tecnologia/" aria-current="page">Tecnología</a></li>
+          
+        </ul>
+      </nav>
+    <div class="slb-cards">
+    <article class="slb-card">
+      <img src="https://luiscorreal.github.io/blog/post_1798840588151/assets/imagen-1-f21f0659.webp" alt="" loading="lazy">
+      <h3><a href="https://luiscorreal.github.io/blog/post_1798840588151/">Las redes sociales y sus apuestas por los creadores de contenidos</a></h3>
+      <p class="slb-meta">Tecnología · <time datetime="2017-04-13">13 de abril de 2017</time></p>
+      <p>Por qué el futuro de YouTube, Yahoo, Twitter y otras plataformas depende de las herramientas y los ingresos que ofrezcan a sus creadores de contenidos.</p>
+    </article>
+  </div></main>
+        <footer class="pie"><p>Mis publicaciones</p></footer>
+      </body>
+    </html>
